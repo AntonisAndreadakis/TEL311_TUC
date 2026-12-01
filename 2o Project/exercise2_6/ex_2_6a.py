@@ -23,10 +23,16 @@ Usage
 """
 
 import argparse
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPOSITORY_ROOT not in sys.path:
+    sys.path.insert(0, _REPOSITORY_ROOT)
+from tel311_paths import resolve_save_dir
 
 X_POS = np.array([[3, 1], [3, -1], [5, 1], [5, -1]], dtype=float)   # omega_1 (+1)
 X_NEG = np.array([[1, 0], [0, 1], [0, -1], [-1, 0]], dtype=float)   # omega_2 (-1)
@@ -83,7 +89,7 @@ def main(argv=None):
 
     fig = plot_solution(Xsup, w, w0)
     if args.save_dir:
-        save_dir = Path(args.save_dir)
+        save_dir = resolve_save_dir(args.save_dir)
         save_dir.mkdir(parents=True, exist_ok=True)
         fig.savefig(save_dir / "ex_2_6a.png", dpi=150, bbox_inches="tight")
         print(f"Saved {save_dir / 'ex_2_6a.png'}")

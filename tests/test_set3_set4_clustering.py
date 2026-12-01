@@ -194,22 +194,22 @@ def test_load_image_values_are_exact_8bit_levels(km):
     assert A * 255 == pytest.approx(np.round(A * 255), abs=1e-9)
 
 
-def test_kmeans_script_runs_and_saves_figures(km, tmp_path):
+def test_kmeans_script_runs_and_saves_figures(km, repo_tmp_path):
     """The whole script runs on the small image and writes its two figures."""
     km.main(["--seed", "0", "--image", "bird_small.png",
-             "--save-dir", str(tmp_path)])
-    assert len(pngs_in(tmp_path)) == 2
+             "--save-dir", str(repo_tmp_path)])
+    assert len(pngs_in(repo_tmp_path)) == 2
 
 
 @pytest.mark.slow
-def test_kmeans_script_runs_on_default_image(km, tmp_path, capsys):
+def test_kmeans_script_runs_on_default_image(km, repo_tmp_path, capsys):
     """The script with its default settings (peppers.png, 16 colours) runs
     and prints the reference numbers of parts 1 and 2."""
-    km.main(["--seed", "0", "--save-dir", str(tmp_path)])
+    km.main(["--seed", "0", "--save-dir", str(repo_tmp_path)])
     out = capsys.readouterr().out
     assert "\n 1 3 2\n" in out
     assert " 2.428301 3.157924 \n 5.813503 2.633656 \n 7.119387 3.616684 " in out
-    assert len(pngs_in(tmp_path)) == 2
+    assert len(pngs_in(repo_tmp_path)) == 2
 
 
 # --------------------------------------------------------------------------
@@ -391,14 +391,14 @@ def test_iris_accuracies_reference_values(gmm):
     assert sumd == pytest.approx(78.851441, abs=1e-5)
 
 
-def test_gmm_script_runs_and_saves_figures(gmm, tmp_path, capsys):
+def test_gmm_script_runs_and_saves_figures(gmm, repo_tmp_path, capsys):
     """The whole script runs, prints both accuracies and writes two figures."""
     pytest.importorskip("sklearn")
-    gmm.main(["--seed", "0", "--save-dir", str(tmp_path)])
+    gmm.main(["--seed", "0", "--save-dir", str(repo_tmp_path)])
     out = capsys.readouterr().out
     assert "GMM accuracy = 96.67%." in out
     assert "kmeans accuracy = 89.33%." in out
-    assert len(pngs_in(tmp_path)) == 2
+    assert len(pngs_in(repo_tmp_path)) == 2
 
 
 # --------------------------------------------------------------------------
@@ -523,13 +523,13 @@ def test_selection_inside_cv_never_sees_held_out_subject(ovf, monkeypatch):
     assert calls == []
 
 
-def test_overfitting_script_runs_and_saves_figure(ovf, tmp_path, capsys):
+def test_overfitting_script_runs_and_saves_figure(ovf, repo_tmp_path, capsys):
     """The whole script runs, prints three accuracies and writes its figure."""
-    ovf.main(["--seed", "0", "--save-dir", str(tmp_path)])
+    ovf.main(["--seed", "0", "--save-dir", str(repo_tmp_path)])
     out = capsys.readouterr().out
     assert out.count("accuracy: ") == 3
     assert "accuracy: 100.00%" in out
-    assert len(pngs_in(tmp_path)) == 1
+    assert len(pngs_in(repo_tmp_path)) == 1
 
 
 def test_overfitting_script_rejects_invalid_sizes(ovf):

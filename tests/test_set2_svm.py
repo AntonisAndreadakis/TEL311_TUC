@@ -45,10 +45,10 @@ def close_figures():
     plt.close("all")
 
 
-def run_main(script, tmp_path, *extra):
-    """Run a script's main() saving its figures in tmp_path; return the PNGs."""
-    load_exercise(script).main([*extra, "--save-dir", str(tmp_path)])
-    return sorted(tmp_path.glob("*.png"))
+def run_main(script, save_dir, *extra):
+    """Run a script's main() saving figures to save_dir; return the PNGs."""
+    load_exercise(script).main([*extra, "--save-dir", str(save_dir)])
+    return sorted(save_dir.glob("*.png"))
 
 
 def margins(X, y, w, w0):
@@ -115,16 +115,16 @@ def test_2_6b_feasible_with_support_vectors_on_margin(ex_b):
     assert np.sum(np.r_[m_pos, m_neg] > 1 + 1e-6) == 6
 
 
-def test_2_6a_script_runs_and_saves_figure(tmp_path, capsys):
+def test_2_6a_script_runs_and_saves_figure(repo_tmp_path, capsys):
     """Smoke test: ex_2_6a.py runs to the end and writes its PNG."""
-    pngs = run_main(EX26 / "ex_2_6a.py", tmp_path)
+    pngs = run_main(EX26 / "ex_2_6a.py", repo_tmp_path)
     assert [p.name for p in pngs] == ["ex_2_6a.png"]
     assert "w = [1 0], w0 = -2, margin width = 2" in capsys.readouterr().out
 
 
-def test_2_6b_script_runs_and_saves_figures(tmp_path, capsys):
+def test_2_6b_script_runs_and_saves_figures(repo_tmp_path, capsys):
     """Smoke test: ex_2_6b.py runs to the end and writes its two PNGs."""
-    pngs = run_main(EX26 / "ex_2_6b.py", tmp_path)
+    pngs = run_main(EX26 / "ex_2_6b.py", repo_tmp_path)
     assert [p.name for p in pngs] == ["ex_2_6b_original.png",
                                       "ex_2_6b_transformed.png"]
     assert "lambda = 0.141666" in capsys.readouterr().out
@@ -361,18 +361,18 @@ def test_part3_all_at_bound_fallback_for_tiny_C(svm_dual):
 
 # ---------------------------------------------- exercise 2.7: the scripts
 
-def test_svm_exercise1_script_runs_and_saves_figure(svm_dual, tmp_path, capsys):
+def test_svm_exercise1_script_runs_and_saves_figure(svm_dual, repo_tmp_path, capsys):
     """Smoke test: svm_exercise1.py prints the solution and writes its PNG."""
-    pngs = run_main(EX27 / "svm_exercise1.py", tmp_path)
+    pngs = run_main(EX27 / "svm_exercise1.py", repo_tmp_path)
     out = capsys.readouterr().out
     assert [p.name for p in pngs] == ["svm_exercise1.png"]
     assert "Support vector indices: 12 13 48" in out
     assert "Width of the margin: 0.501891" in out
 
 
-def test_svm_exercise2_script_runs_and_saves_figure(svm_dual, tmp_path, capsys):
+def test_svm_exercise2_script_runs_and_saves_figure(svm_dual, repo_tmp_path, capsys):
     """Smoke test: svm_exercise2.py with its default C = 10000."""
-    pngs = run_main(EX27 / "svm_exercise2.py", tmp_path)
+    pngs = run_main(EX27 / "svm_exercise2.py", repo_tmp_path)
     out = capsys.readouterr().out
     assert [p.name for p in pngs] == ["svm_exercise2_C10000.png"]
     assert "C = 10000" in out
@@ -380,18 +380,18 @@ def test_svm_exercise2_script_runs_and_saves_figure(svm_dual, tmp_path, capsys):
     assert "Misclassified training examples: 0" in out
 
 
-def test_svm_exercise2_script_accepts_C(svm_dual, tmp_path, capsys):
+def test_svm_exercise2_script_accepts_C(svm_dual, repo_tmp_path, capsys):
     """svm_exercise2.py --C 0.1 uses the given C."""
-    pngs = run_main(EX27 / "svm_exercise2.py", tmp_path, "--C", "0.1")
+    pngs = run_main(EX27 / "svm_exercise2.py", repo_tmp_path, "--C", "0.1")
     out = capsys.readouterr().out
     assert [p.name for p in pngs] == ["svm_exercise2_C0.1.png"]
     assert "C = 0.1" in out
     assert "Misclassified training examples: 1" in out
 
 
-def test_svm_exercise3_script_runs_and_saves_figure(svm_dual, tmp_path, capsys):
+def test_svm_exercise3_script_runs_and_saves_figure(svm_dual, repo_tmp_path, capsys):
     """Smoke test: svm_exercise3.py with its default C = 1."""
-    pngs = run_main(EX27 / "svm_exercise3.py", tmp_path)
+    pngs = run_main(EX27 / "svm_exercise3.py", repo_tmp_path)
     out = capsys.readouterr().out
     assert [p.name for p in pngs] == ["svm_exercise3_C1.png"]
     assert "Number of support vectors: 27" in out

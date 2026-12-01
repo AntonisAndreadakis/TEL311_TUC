@@ -37,11 +37,17 @@ Needs numpy, matplotlib and scikit-learn (only for the linear SVM).
 """
 
 import argparse
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.svm import SVC
+
+_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPOSITORY_ROOT not in sys.path:
+    sys.path.insert(0, _REPOSITORY_ROOT)
+from tel311_paths import resolve_save_dir
 
 PROCEDURES = (
     ("none", "Classify without feature selection:"),
@@ -181,6 +187,7 @@ def main(argv=None):
 
     fig = plot_accuracies(accuracies)
     if args.save_dir is not None:
+        args.save_dir = resolve_save_dir(args.save_dir)
         args.save_dir.mkdir(parents=True, exist_ok=True)
         fig.savefig(args.save_dir / "overfitting_accuracies.png", dpi=150)
         print(f"Figure saved in {args.save_dir}")

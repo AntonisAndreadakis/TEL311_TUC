@@ -161,8 +161,8 @@ def main():
     image = input("Press 1 for yes, or anything for no:")
 
     if image == '1':
-        ones = np.where(Y_all.ravel() == 1)[0]
-        zeros = np.where(Y_all.ravel() == 0)[0]
+        ones = np.nonzero(Y_all.ravel() == 1)[0]
+        zeros = np.nonzero(Y_all.ravel() == 0)[0]
         plt.figure()
         plt.subplot(2, 2, 1)
         plt.xticks([]), plt.yticks([])
@@ -174,8 +174,8 @@ def main():
 
         plt.subplot(2, 2, 2)
         plt.xticks([]), plt.yticks([])
-        ones = np.where(Y_predicted.ravel() == 1)[0]
-        zeros = np.where(Y_predicted.ravel() == 0)[0]
+        ones = np.nonzero(Y_predicted.ravel() == 1)[0]
+        zeros = np.nonzero(Y_predicted.ravel() == 0)[0]
         plt.title("NeuralNetwork prediction")
         plt.scatter(X_all[ones, 0], X_all[ones, 1])
         plt.scatter(X_all[zeros, 0], X_all[zeros, 1])

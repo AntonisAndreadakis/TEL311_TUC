@@ -38,10 +38,16 @@ Usage
 """
 
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
 import matplotlib.pyplot as plt
+
+_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPOSITORY_ROOT not in sys.path:
+    sys.path.insert(0, _REPOSITORY_ROOT)
+from tel311_paths import resolve_save_dir
 from matplotlib.lines import Line2D
 
 M1 = np.array([3.0, 3.0])
@@ -119,7 +125,7 @@ def plot_case(num, x1, x2, Y1R, Y2R, boundary, priors, title):
 def finish_figures(save_dir, prefix):
     """Save every open figure as PNG in save_dir (if given) and show them."""
     if save_dir is not None:
-        save_dir = Path(save_dir)
+        save_dir = resolve_save_dir(save_dir)
         save_dir.mkdir(parents=True, exist_ok=True)
         for num in plt.get_fignums():
             plt.figure(num).savefig(save_dir / f"{prefix}_fig{num}.png", dpi=120)

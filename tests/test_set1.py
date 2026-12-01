@@ -152,11 +152,11 @@ def test_faces_eigenvalues(pca_faces):
 
 
 @pytest.mark.slow
-def test_ex1_1_main_runs_and_saves_figures(tmp_path):
+def test_ex1_1_main_runs_and_saves_figures(repo_tmp_path):
     """The whole script runs headless and saves its 8 figures."""
-    pca.main(["--save-dir", str(tmp_path)])
+    pca.main(["--save-dir", str(repo_tmp_path)])
     close_figures()
-    assert len(list(tmp_path.glob("*.png"))) == 8
+    assert len(list(repo_tmp_path.glob("*.png"))) == 8
 
 
 # ------------------------------------------------------------------
@@ -311,12 +311,12 @@ def test_iris_classes_are_separated_on_first_lda_axis(iris):
     assert setosa.min() > rest.max() or setosa.max() < rest.min()
 
 
-def test_ex1_3_main_runs_and_saves_figures(tmp_path):
+def test_ex1_3_main_runs_and_saves_figures(repo_tmp_path):
     """The whole script runs headless and saves its 4 figures."""
     pytest.importorskip("sklearn")
-    lda.main(["--save-dir", str(tmp_path)])
+    lda.main(["--save-dir", str(repo_tmp_path)])
     close_figures()
-    assert len(list(tmp_path.glob("*.png"))) == 4
+    assert len(list(repo_tmp_path.glob("*.png"))) == 4
 
 
 # ------------------------------------------------------------------
@@ -431,9 +431,9 @@ def test_mnist_probabilities(mnist_stats):
     assert priors @ likelihoods == pytest.approx(evidence)
 
 
-def test_ex1_4_main_prints_reference_values(tmp_path, capsys):
+def test_ex1_4_main_prints_reference_values(repo_tmp_path, capsys):
     """The whole script runs headless, prints the results, saves 3 figures."""
-    ex4.main(["--save-dir", str(tmp_path)])
+    ex4.main(["--save-dir", str(repo_tmp_path)])
     close_figures()
     out = capsys.readouterr().out
     assert "min aspect ratio = 0.1000, max aspect ratio = 2.2222" in out
@@ -441,7 +441,7 @@ def test_ex1_4_main_prints_reference_values(tmp_path, capsys):
     assert "C2: L = 1473, M = 4402, H = 83" in out
     assert "P(C1) = 0.5309, P(C2) = 0.4691" in out
     assert "P(C1|X=L) = 0.8127, P(C2|X=L) = 0.1873" in out
-    assert len(list(tmp_path.glob("*.png"))) == 3
+    assert len(list(repo_tmp_path.glob("*.png"))) == 3
 
 
 def test_ex1_4_main_rejects_equal_digits():
@@ -536,11 +536,11 @@ def test_larger_prior_moves_the_boundaries_towards_m2():
     assert np.all(np.diff(hyperbola) > 0)
 
 
-def test_ex1_5_main_runs_and_saves_figures(tmp_path, capsys):
+def test_ex1_5_main_runs_and_saves_figures(repo_tmp_path, capsys):
     """The whole script runs headless (coarse grid) and saves 2 figures."""
-    ex5.main(["--dt", "0.05", "--save-dir", str(tmp_path)])
+    ex5.main(["--dt", "0.05", "--save-dir", str(repo_tmp_path)])
     close_figures()
     out = capsys.readouterr().out
     assert "1.25*x*y = 18.1056" in out
     assert "3.75*(x + y) = 38.1444" in out
-    assert len(list(tmp_path.glob("*.png"))) == 2
+    assert len(list(repo_tmp_path.glob("*.png"))) == 2

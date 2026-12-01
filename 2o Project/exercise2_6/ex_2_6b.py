@@ -30,10 +30,16 @@ Usage
 """
 
 import argparse
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPOSITORY_ROOT not in sys.path:
+    sys.path.insert(0, _REPOSITORY_ROOT)
+from tel311_paths import resolve_save_dir
 
 X_POS = np.array([[2, 2], [2, -2], [-2, -2], [-2, 2]], dtype=float)  # omega_1 (+1)
 X_NEG = np.array([[1, 1], [1, -1], [-1, -1], [-1, 1]], dtype=float)  # omega_2 (-1)
@@ -125,7 +131,7 @@ def main(argv=None):
     figures = [("ex_2_6b_original", plot_original()),
                ("ex_2_6b_transformed", plot_transformed(P_pos, P_neg, xp, xn, w, w0))]
     if args.save_dir:
-        save_dir = Path(args.save_dir)
+        save_dir = resolve_save_dir(args.save_dir)
         save_dir.mkdir(parents=True, exist_ok=True)
         for name, fig in figures:
             fig.savefig(save_dir / f"{name}.png", dpi=150, bbox_inches="tight")

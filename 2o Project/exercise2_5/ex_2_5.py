@@ -36,10 +36,16 @@ written as PNG files in that folder.
 
 import argparse
 import re
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPOSITORY_ROOT not in sys.path:
+    sys.path.insert(0, _REPOSITORY_ROOT)
+from tel311_paths import resolve_save_dir
 
 DATA_FILE = Path(__file__).parent / "data_2_5.txt"
 
@@ -93,7 +99,7 @@ def plot_densities(x, means, stds, xlabel, ylabel, title):
 
 def save_figures(save_dir, names):
     """Save every open figure as PNG in save_dir, using the given names."""
-    save_dir = Path(save_dir)
+    save_dir = resolve_save_dir(save_dir)
     save_dir.mkdir(parents=True, exist_ok=True)
     for num, name in zip(plt.get_fignums(), names):
         plt.figure(num).savefig(save_dir / f"{name}.png", dpi=150,

@@ -76,6 +76,14 @@ Python 3.10 or newer. Install the packages once:
 pip install -r requirements.txt
 ```
 
+GitHub Actions installs the pinned, hash-verified Linux/Python 3.12
+dependencies from `requirements-ci.txt`. That file is generated from
+`requirements.in`; regenerate it with:
+
+```
+uv pip compile requirements.in --output-file requirements-ci.txt --python-version 3.12 --python-platform linux --generate-hashes --only-binary=:all:
+```
+
 `tensorflow` is only needed for exercise 4.3 and `cvxopt` only for 2.7;
 they can be left out if those exercises are not run.
 
@@ -86,7 +94,9 @@ python "3ο Project/exercise3_1/ex3_1.py" -r 300 -d 2 --seed 0
 ```
 
 Every script accepts `--help`. Most accept `--save-dir DIR` to save the
-figures as PNG files instead of only showing them.
+figures as PNG files instead of only showing them. The resolved output
+directory must be inside this repository; relative paths are resolved from
+the current working directory.
 
 ### Tests
 

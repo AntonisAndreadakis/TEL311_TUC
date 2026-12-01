@@ -46,12 +46,12 @@ def fit(cost, theta0, *args):
                         options={"maxiter": 400})
 
 
-def run_main(module, monkeypatch, tmp_path, *extra_args):
-    """Run module.main() with --save-dir tmp_path; return the PNGs written."""
+def run_main(module, monkeypatch, save_dir, *extra_args):
+    """Run module.main() with --save-dir save_dir; return the PNGs written."""
     monkeypatch.setattr(sys, "argv",
-                        ["prog", "--save-dir", str(tmp_path), *extra_args])
+                        ["prog", "--save-dir", str(save_dir), *extra_args])
     module.main()
-    return sorted(tmp_path.glob("*.png"))
+    return sorted(save_dir.glob("*.png"))
 
 
 @pytest.fixture(scope="module")
@@ -461,16 +461,16 @@ def test_normal_pdf_properties():
 # Smoke tests: every script runs from start to end and saves its figures
 # --------------------------------------------------------------------------
 
-def test_main_logistic_regression(monkeypatch, tmp_path, capsys):
+def test_main_logistic_regression(monkeypatch, repo_tmp_path, capsys):
     """2.1 main() finishes, saves 2 PNGs and prints the 89 % accuracy."""
-    pngs = run_main(logreg, monkeypatch, tmp_path)
+    pngs = run_main(logreg, monkeypatch, repo_tmp_path)
     assert [p.name for p in pngs] == ["data.png", "decision_boundary.png"]
     assert "Train Accuracy: 89.000000" in capsys.readouterr().out
 
 
-def test_main_regularized_logistic_regression(monkeypatch, tmp_path, capsys):
+def test_main_regularized_logistic_regression(monkeypatch, repo_tmp_path, capsys):
     """2.2 main() finishes and saves the data plot and one boundary per lambda."""
-    pngs = run_main(reglog, monkeypatch, tmp_path, "--lambdas", "1", "100")
+    pngs = run_main(reglog, monkeypatch, repo_tmp_path, "--lambdas", "1", "100")
     assert {p.name for p in pngs} == {
         "data.png", "boundary_lambda_1.png", "boundary_lambda_100.png"}
     out = capsys.readouterr().out
@@ -478,17 +478,17 @@ def test_main_regularized_logistic_regression(monkeypatch, tmp_path, capsys):
     assert "lambda = 100: Train Accuracy: 61.01" in out
 
 
-def test_main_naive_bayes(monkeypatch, tmp_path, capsys):
+def test_main_naive_bayes(monkeypatch, repo_tmp_path, capsys):
     """2.4 main() finishes, saves 3 PNGs and prints accuracy 0.7982."""
-    pngs = run_main(digits, monkeypatch, tmp_path)
+    pngs = run_main(digits, monkeypatch, repo_tmp_path)
     assert {p.name for p in pngs} == {
         "sample_digit.png", "bernoulli_models.png", "confusion_matrix.png"}
     assert "Accuracy: 0.7982" in capsys.readouterr().out
 
 
-def test_main_bayesian_estimation(monkeypatch, tmp_path, capsys):
+def test_main_bayesian_estimation(monkeypatch, repo_tmp_path, capsys):
     """2.5 main() finishes, saves 5 PNGs and prints the n = 25 posterior."""
-    pngs = run_main(bayes, monkeypatch, tmp_path)
+    pngs = run_main(bayes, monkeypatch, repo_tmp_path)
     assert len(pngs) == 5
     out = capsys.readouterr().out
     assert "mu_n = 4.847972, sigma_n = 0.249501" in out

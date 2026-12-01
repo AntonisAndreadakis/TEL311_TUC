@@ -18,10 +18,16 @@ with H(i, j) = y_i * y_j * x_i * x_j'. From the multipliers:
 Samples are stored one per row (X is n x d), labels y are +1 / -1.
 """
 
+import sys
 from pathlib import Path
 
 import numpy as np
 from cvxopt import matrix, solvers
+
+_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPOSITORY_ROOT not in sys.path:
+    sys.path.insert(0, _REPOSITORY_ROOT)
+from tel311_paths import resolve_save_dir
 
 DATA_DIR = Path(__file__).parent
 
@@ -134,7 +140,7 @@ def plot_line_and_margins(ax, X, w, w0):
 
 def save_figures(figures, save_dir):
     """Save every (name, figure) pair as <save_dir>/<name>.png."""
-    save_dir = Path(save_dir)
+    save_dir = resolve_save_dir(save_dir)
     save_dir.mkdir(parents=True, exist_ok=True)
     for name, fig in figures:
         fig.savefig(save_dir / f"{name}.png", dpi=150, bbox_inches="tight")

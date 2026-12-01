@@ -8,7 +8,10 @@ and Greek letters), so the scripts are loaded by file path with
 import importlib.util
 import os
 import sys
+import tempfile
 from pathlib import Path
+
+import pytest
 
 # Figures must never open a window during the tests
 os.environ.setdefault("MPLBACKEND", "Agg")
@@ -21,6 +24,15 @@ SET3 = REPO / "3ο Project"
 SET4 = REPO / "4o Project"
 
 _loaded = {}
+
+
+@pytest.fixture
+def repo_tmp_path():
+    """Temporary directory inside the repository for output-path tests."""
+    with tempfile.TemporaryDirectory(
+        prefix=".pytest-tmp-", dir=REPO / "tests"
+    ) as temp_dir:
+        yield Path(temp_dir)
 
 
 def load_exercise(path):

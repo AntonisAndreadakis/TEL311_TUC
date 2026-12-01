@@ -35,12 +35,18 @@ Needs numpy, scipy and matplotlib.
 """
 
 import argparse
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.image import imread
 from scipy.io import loadmat
+
+_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPOSITORY_ROOT not in sys.path:
+    sys.path.insert(0, _REPOSITORY_ROOT)
+from tel311_paths import resolve_save_dir
 
 DATA_DIR = Path(__file__).parent
 
@@ -235,6 +241,7 @@ def main(argv=None):
     fig_image.tight_layout()
 
     if args.save_dir is not None:
+        args.save_dir = resolve_save_dir(args.save_dir)
         args.save_dir.mkdir(parents=True, exist_ok=True)
         fig_progress.savefig(args.save_dir / "kmeans_progress.png", dpi=150)
         fig_image.savefig(args.save_dir / "kmeans_compression.png", dpi=150)

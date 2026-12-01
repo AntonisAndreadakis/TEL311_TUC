@@ -36,6 +36,7 @@ the counterpart of MATLAB's `load fisheriris`).
 
 import argparse
 from itertools import permutations
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -245,6 +246,11 @@ def main(argv=None):
 
     # imported here so that the functions above work without scikit-learn
     from sklearn.datasets import load_iris
+
+    _REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+    if _REPOSITORY_ROOT not in sys.path:
+        sys.path.insert(0, _REPOSITORY_ROOT)
+    from tel311_paths import resolve_save_dir
     iris = load_iris()
     X = iris.data
     iris_labels = iris.target   # 0: setosa, 1: versicolor, 2: virginica
@@ -275,6 +281,7 @@ def main(argv=None):
             f"fitted kmeans (accuracy {kmeans_accuracy:.2f}%)"),
     }
     if args.save_dir is not None:
+        args.save_dir = resolve_save_dir(args.save_dir)
         args.save_dir.mkdir(parents=True, exist_ok=True)
         for name, fig in figures.items():
             fig.savefig(args.save_dir / name, dpi=150)
