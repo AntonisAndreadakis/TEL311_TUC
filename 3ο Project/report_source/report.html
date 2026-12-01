@@ -17,6 +17,7 @@
   table { border-collapse: collapse; margin: 3mm auto 2mm; font-size: 10.5pt; break-inside: avoid; }
   th, td { border: 0.6pt solid #666; padding: 1.2mm 3.2mm; text-align: center; }
   th { background: #e9eef7; }
+  th.rowhead { background: transparent; font-weight: normal; }
   caption { caption-side: bottom; font-size: 9.5pt; color: #333; padding-top: 1.5mm; }
   .best { font-weight: bold; }
   figure { margin: 3mm 0; text-align: center; break-inside: avoid; }
@@ -59,16 +60,16 @@
 <h4>Αποτελέσματα</h4>
 
 <table>
-  <tr><th rowspan="2">R</th><th rowspan="2">K</th><th colspan="2">Χωρίς τα κενά έγγραφα</th><th colspan="2">Με τα κενά έγγραφα</th></tr>
-  <tr><th>Ευκλείδεια</th><th>Cosine</th><th>Ευκλείδεια</th><th>Cosine</th></tr>
-  <tr><td rowspan="4">100</td><td>1</td><td>70,83%</td><td>70,83%</td><td>67,26%</td><td>69,55%</td></tr>
-  <tr><td>3</td><td>71,41%</td><td>71,41%</td><td>62,39%</td><td>71,28%</td></tr>
-  <tr><td>5</td><td>73,52%</td><td>73,52%</td><td>58,74%</td><td>72,99%</td></tr>
-  <tr><td>10</td><td>75,27%</td><td>75,27%</td><td>47,00%</td><td>74,64%</td></tr>
-  <tr><td rowspan="4">300</td><td>1</td><td>72,84%</td><td>72,84%</td><td>36,54%</td><td>72,05%</td></tr>
-  <tr><td>3</td><td>72,56%</td><td>72,56%</td><td>28,23%</td><td>71,20%</td></tr>
-  <tr><td>5</td><td>74,95%</td><td>74,95%</td><td>27,86%</td><td>73,86%</td></tr>
-  <tr><td>10</td><td class="best">76,83%</td><td class="best">76,83%</td><td>37,11%</td><td>76,94%</td></tr>
+  <tr><th rowspan="2" scope="col">R</th><th rowspan="2" scope="col">K</th><th colspan="2" scope="colgroup">Χωρίς τα κενά έγγραφα</th><th colspan="2" scope="colgroup">Με τα κενά έγγραφα</th></tr>
+  <tr><th scope="col">Ευκλείδεια</th><th scope="col">Cosine</th><th scope="col">Ευκλείδεια</th><th scope="col">Cosine</th></tr>
+  <tr><th class="rowhead" rowspan="4" scope="rowgroup">100</th><th class="rowhead" scope="row">1</th><td>70,83%</td><td>70,83%</td><td>67,26%</td><td>69,55%</td></tr>
+  <tr><th class="rowhead" scope="row">3</th><td>71,41%</td><td>71,41%</td><td>62,39%</td><td>71,28%</td></tr>
+  <tr><th class="rowhead" scope="row">5</th><td>73,52%</td><td>73,52%</td><td>58,74%</td><td>72,99%</td></tr>
+  <tr><th class="rowhead" scope="row">10</th><td>75,27%</td><td>75,27%</td><td>47,00%</td><td>74,64%</td></tr>
+  <tr><th class="rowhead" rowspan="4" scope="rowgroup">300</th><th class="rowhead" scope="row">1</th><td>72,84%</td><td>72,84%</td><td>36,54%</td><td>72,05%</td></tr>
+  <tr><th class="rowhead" scope="row">3</th><td>72,56%</td><td>72,56%</td><td>28,23%</td><td>71,20%</td></tr>
+  <tr><th class="rowhead" scope="row">5</th><td>74,95%</td><td>74,95%</td><td>27,86%</td><td>73,86%</td></tr>
+  <tr><th class="rowhead" scope="row">10</th><td class="best">76,83%</td><td class="best">76,83%</td><td>37,11%</td><td>76,94%</td></tr>
   <caption>Συνολική επίδοση (μέσος όρος 5 φακέλων). Οι τιμές προέρχονται από την υλοποίηση σε Python (<code>ex3_1.py</code>, seed 0). Η υλοποίηση σε MATLAB δίνει τα ίδια αποτελέσματα με απόκλιση περίπου μίας μονάδας, επειδή οι φάκελοι επιλέγονται τυχαία σε κάθε εκτέλεση.</caption>
 </table>
 
@@ -89,16 +90,16 @@
 <p>Εδώ υλοποιήσαμε τον αλγόριθμο k-means, ώστε να συμπιέσουμε μια εικόνα. Παρακάτω βλέπουμε γραφικά πώς δουλεύει ο αλγόριθμος βήμα προς βήμα και στη συνέχεια τις συμπιεσμένες εικόνες για κάθε διαφορετικό Κ.</p>
 
 <div class="grid2 steps">
-  <img src="figures/kmeans-01.jpg"><img src="figures/kmeans-02.jpg">
-  <img src="figures/kmeans-03.jpg"><img src="figures/kmeans-04.jpg">
-  <img src="figures/kmeans-05.jpg"><img src="figures/kmeans-06.jpg">
-  <img src="figures/kmeans-07.jpg"><img src="figures/kmeans-08.jpg">
-  <img src="figures/kmeans-09.jpg"><img src="figures/kmeans-10.jpg">
+  <img src="figures/kmeans-01.jpg" alt="Βήμα 1 του k-means: σημεία ομαδοποιημένα με βάση τα αρχικά κέντρα συστάδων."><img src="figures/kmeans-02.jpg" alt="Βήμα 2 του k-means: επαναϋπολογισμένα κέντρα και νέες αναθέσεις σημείων.">
+  <img src="figures/kmeans-03.jpg" alt="Βήμα 3 του k-means: ενημερωμένες συστάδες και κέντρα."><img src="figures/kmeans-04.jpg" alt="Βήμα 4 του k-means: αναθεωρημένες αναθέσεις των σημείων στις συστάδες.">
+  <img src="figures/kmeans-05.jpg" alt="Βήμα 5 του k-means: εξέλιξη των συστάδων και των κέντρων τους."><img src="figures/kmeans-06.jpg" alt="Βήμα 6 του k-means: ενημερωμένες θέσεις κέντρων και ομαδοποίηση.">
+  <img src="figures/kmeans-07.jpg" alt="Βήμα 7 του k-means: νέες αναθέσεις σημείων μετά την ενημέρωση των κέντρων."><img src="figures/kmeans-08.jpg" alt="Βήμα 8 του k-means: συστάδες καθώς ο αλγόριθμος πλησιάζει στη σύγκλιση.">
+  <img src="figures/kmeans-09.jpg" alt="Βήμα 9 του k-means: σχεδόν σταθερές συστάδες και κέντρα."><img src="figures/kmeans-10.jpg" alt="Βήμα 10 του k-means: τελική ομαδοποίηση των σημείων και θέσεις των κέντρων.">
 </div>
 
 <div class="grid2">
-  <img src="figures/kmeans-11.jpg"><img src="figures/kmeans-12.jpg">
-  <img src="figures/kmeans-13.jpg"><img src="figures/kmeans-14.jpg">
+  <img src="figures/kmeans-11.jpg" alt="Αρχική εικόνα πιπεριών και συμπιεσμένη εκδοχή με 2 χρώματα."><img src="figures/kmeans-12.jpg" alt="Συμπιεσμένη εικόνα πιπεριών με 4 χρώματα.">
+  <img src="figures/kmeans-13.jpg" alt="Συμπιεσμένη εικόνα πιπεριών με 8 χρώματα."><img src="figures/kmeans-14.jpg" alt="Αρχική εικόνα πιπεριών και συμπιεσμένη εκδοχή με 16 χρώματα.">
 </div>
 
 <p>Παρατηρούμε λοιπόν ότι όσο μεγαλύτερη είναι η τιμή του Κ, τόσο πιο ευδιάκριτο είναι το αποτέλεσμα.</p>
@@ -127,14 +128,14 @@ N<sub>k</sub> = Σ<sub>n</sub> γ<sub>nk</sub>, π<sub>k</sub> = N<sub>k</sub> /
 <h4>Αποτελέσματα</h4>
 
 <table>
-  <tr><th>Αλγόριθμος</th><th>Accuracy</th><th>Λάθος ταξινομημένα (από 150)</th></tr>
-  <tr><td>GMM (EM)</td><td class="best">96,67%</td><td>5</td></tr>
-  <tr><td>k-means</td><td>89,33%</td><td>16</td></tr>
+  <tr><th scope="col">Αλγόριθμος</th><th scope="col">Accuracy</th><th scope="col">Λάθος ταξινομημένα (από 150)</th></tr>
+  <tr><th class="rowhead" scope="row">GMM (EM)</th><td class="best">96,67%</td><td>5</td></tr>
+  <tr><th class="rowhead" scope="row">k-means</th><td>89,33%</td><td>16</td></tr>
 </table>
 
 <figure>
   <div class="grid2">
-    <img src="figures/gmm-iris.png"><img src="figures/kmeans-iris.png">
+    <img src="figures/gmm-iris.png" alt="Συστάδες GMM στα χαρακτηριστικά μήκους και πλάτους πετάλου του Iris, με κυκλωμένα λανθασμένα δείγματα."><img src="figures/kmeans-iris.png" alt="Συστάδες k-means στα χαρακτηριστικά μήκους και πλάτους πετάλου του Iris, με κυκλωμένα λανθασμένα δείγματα.">
   </div>
   <figcaption>Ανάθεση των δειγμάτων από τον GMM (αριστερά) και τον k-means (δεξιά), στα χαρακτηριστικά petal length και petal width. Με κύκλο σημειώνονται τα δείγματα που ανατέθηκαν σε λάθος είδος.</figcaption>
 </figure>

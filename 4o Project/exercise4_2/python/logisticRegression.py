@@ -187,7 +187,9 @@ def main():
     # sklearn logistic reggression for comparison #############################
     ###########################################################################
     print("\nLogistic Reggresion using sklearn ready classifier:")
-    X_train, X_test, y_train, y_test = train_test_split(X_all, Y_all.ravel(), test_size=0.20)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X_all, Y_all.ravel(), test_size=0.20, random_state=0
+    )
     model = LogisticRegression(random_state=0).fit(X_train, y_train)
     model_prediction = model.predict(X_test)
     print(accuracy_score(y_test, model_prediction))

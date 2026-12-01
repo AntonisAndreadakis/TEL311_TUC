@@ -17,6 +17,7 @@
   table.data { border-collapse: collapse; margin: 3mm auto 2mm; font-size: 10.5pt; break-inside: avoid; }
   table.data th, table.data td { border: 0.6pt solid #666; padding: 1.2mm 3.2mm; text-align: center; }
   table.data th { background: #e9eef7; }
+  table.data th.rowhead { background: transparent; font-weight: normal; }
   caption { caption-side: bottom; font-size: 9.5pt; color: #333; padding-top: 1.5mm; }
   figure { margin: 3mm 0; text-align: center; break-inside: avoid; }
   figure img { max-width: 100%; }
@@ -54,14 +55,14 @@
 
 <p>Για το 1<sup>ο</sup> μέρος χρησιμοποιήθηκε η μέθοδος Principal Component Analysis σε ένα dataset έτσι, ώστε να γίνει εξοικείωση με τη μέθοδο αλλά και η χρήση του matlab για τέτοια προβλήματα. Πρώτα γίνεται εισαγωγή (μέσω της εντολής load) και απεικόνιση του dataset στον 2-D χώρο.</p>
 
-<figure class="w50"><img src="figures/pca-data.jpg"></figure>
+<figure class="w50"><img src="figures/pca-data.jpg" alt="Αρχικά δείγματα PCA απεικονισμένα στον δισδιάστατο χώρο."></figure>
 
 <p>Στη συνέχεια, με κανονικοποίηση (standardization) με μέση τιμή μηδέν και διασπορά 1, στα αρχικά δείγματα παίρνουμε τη νέα κατανομή των δειγμάτων. Έπειτα εφαρμόζουμε τον αλγόριθμο PCA και υπολογίζεται ο πίνακας συνδιασποράς των κανονικοποιημένων δεδομένων με χρήση του τύπου
 Σ = <span class="fr"><span>1</span><span><i>m</i></span></span> <i>X</i><sup><i>T</i></sup><i>X</i>. Τέλος, επιστρέφουμε τους πίνακες ιδιοτιμών και ιδιοδιανυσμάτων που υπολογίστηκαν με χρήση της εντολής eig() του matlab:</p>
 
 <figure>
   <div class="grid2">
-    <img src="figures/pca-eigenvectors.jpg"><img src="figures/pca-projection.jpg">
+    <img src="figures/pca-eigenvectors.jpg" alt="Αρχικά δείγματα με τις δύο κύριες συνιστώσες του PCA."><img src="figures/pca-projection.jpg" alt="Κανονικοποιημένα δείγματα και ανακατασκευή τους μετά την προβολή σε μία διάσταση.">
   </div>
   <figcaption>Αριστερά: τα αρχικά δείγματα με τις δύο κύριες συνιστώσες. Δεξιά: τα κανονικοποιημένα δείγματα (μπλε) και η ανάκτησή τους από τη μία διάσταση (κόκκινο).</figcaption>
 </figure>
@@ -72,7 +73,7 @@
 
 <figure>
   <div class="grid2">
-    <img src="figures/faces-original.jpg"><img src="figures/faces-eigenfaces.jpg">
+    <img src="figures/faces-original.jpg" alt="Τα πρώτα 100 πρόσωπα του συνόλου δεδομένων."><img src="figures/faces-eigenfaces.jpg" alt="Οι πρώτες 36 κύριες συνιστώσες του συνόλου προσώπων, απεικονισμένες ως eigenfaces.">
   </div>
   <figcaption>Αριστερά: τα πρώτα 100 πρόσωπα του dataset. Δεξιά: οι πρώτες 36 κύριες συνιστώσες (eigenfaces).</figcaption>
 </figure>
@@ -83,8 +84,8 @@
 
 <figure>
   <div class="grid2">
-    <img src="figures/faces-k010.png"><img src="figures/faces-k050.png">
-    <img src="figures/faces-k100.png"><img src="figures/faces-k200.png">
+    <img src="figures/faces-k010.png" alt="Αρχικά και ανακτημένα πρόσωπα με προβολή σε 10 κύριες συνιστώσες."><img src="figures/faces-k050.png" alt="Αρχικά και ανακτημένα πρόσωπα με προβολή σε 50 κύριες συνιστώσες.">
+    <img src="figures/faces-k100.png" alt="Αρχικά και ανακτημένα πρόσωπα με προβολή σε 100 κύριες συνιστώσες."><img src="figures/faces-k200.png" alt="Αρχικά και ανακτημένα πρόσωπα με προβολή σε 200 κύριες συνιστώσες.">
   </div>
   <figcaption>Αρχικά (κανονικοποιημένα) και ανακτημένα πρόσωπα για Κ = 10, 50, 100 και 200.</figcaption>
 </figure>
@@ -92,8 +93,8 @@
 <p>Για να γίνει ορατή η μείωση των διαστάσεων, οι εικόνες προβάλλονται στον ίδιο χώρο με χρήση 10, 50, 100 και 200 ιδιοδιανυσμάτων. Παρατηρούμε λοιπόν, ότι όσο αυξάνεται ο αριθμός των συνιστωσών τόσο πιο ξεκάθαρο είναι το αποτέλεσμα οπτικά. Δηλαδή, όσο η παράμετρος Κ αυξάνεται τόσο καλύτερη είναι η ανάκτηση των εικόνων, όπως φαίνεται και στις παραπάνω εικόνες. Αυτό φαίνεται και από το ποσοστό της συνολικής διακύμανσης που διατηρούν οι Κ πρώτες συνιστώσες:</p>
 
 <table class="data">
-  <tr><th>Κ</th><th>10</th><th>50</th><th>100</th><th>200</th></tr>
-  <tr><td>Διακύμανση που διατηρείται</td><td>67,27%</td><td>86,79%</td><td>93,19%</td><td>97,31%</td></tr>
+  <tr><th scope="col">Κ</th><th scope="col">10</th><th scope="col">50</th><th scope="col">100</th><th scope="col">200</th></tr>
+  <tr><th class="rowhead" scope="row">Διακύμανση που διατηρείται</th><td>67,27%</td><td>86,79%</td><td>93,19%</td><td>97,31%</td></tr>
 </table>
 
 <p>Με Κ = 10 διακρίνεται μόνο το γενικό σχήμα και ο φωτισμός κάθε προσώπου, ενώ με Κ = 200 οι ανακτημένες εικόνες σχεδόν δεν ξεχωρίζουν από τις αρχικές, παρότι χρησιμοποιούμε λιγότερο από το ένα πέμπτο των αρχικών διαστάσεων.</p>
@@ -104,23 +105,23 @@
 <p>Από τα δεδομένα της άσκησης έχουμε:</p>
 
 <div class="eq">
-  μ<sub>1</sub> = <table class="mx"><tr><td>−5</td></tr><tr><td>5</td></tr></table>,&ensp;
-  μ<sub>2</sub> = <table class="mx"><tr><td>10</td></tr><tr><td>15</td></tr></table>,&ensp;
-  Σ<sub>1</sub> = <table class="mx"><tr><td>11</td><td>9</td></tr><tr><td>9</td><td>11</td></tr></table>,&ensp;
-  Σ<sub>2</sub> = <table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>0</td><td>2</td></tr></table>
+  μ<sub>1</sub> = <table class="mx" role="presentation"><tr><td>−5</td></tr><tr><td>5</td></tr></table>,&ensp;
+  μ<sub>2</sub> = <table class="mx" role="presentation"><tr><td>10</td></tr><tr><td>15</td></tr></table>,&ensp;
+  Σ<sub>1</sub> = <table class="mx" role="presentation"><tr><td>11</td><td>9</td></tr><tr><td>9</td><td>11</td></tr></table>,&ensp;
+  Σ<sub>2</sub> = <table class="mx" role="presentation"><tr><td>2</td><td>0</td></tr><tr><td>0</td><td>2</td></tr></table>
 </div>
 
 <p>Οπότε</p>
 
 <div class="eq">
-  μ<sub>1</sub> − μ<sub>2</sub> = <table class="mx"><tr><td>−5</td></tr><tr><td>5</td></tr></table> − <table class="mx"><tr><td>10</td></tr><tr><td>15</td></tr></table> = <table class="mx"><tr><td>−15</td></tr><tr><td>−10</td></tr></table>
+  μ<sub>1</sub> − μ<sub>2</sub> = <table class="mx" role="presentation"><tr><td>−5</td></tr><tr><td>5</td></tr></table> − <table class="mx" role="presentation"><tr><td>10</td></tr><tr><td>15</td></tr></table> = <table class="mx" role="presentation"><tr><td>−15</td></tr><tr><td>−10</td></tr></table>
 </div>
 
 <p>Οι δύο κατηγορίες είναι ισοπίθανες, άρα γνωρίζουμε ότι S<sub>w</sub> = <span class="fr"><span>1</span><span>2</span></span> (Σ<sub>1</sub> + Σ<sub>2</sub>), δηλαδή</p>
 
 <div class="eq">
-  S<sub>w</sub> = <span class="fr"><span>1</span><span>2</span></span> <table class="mx"><tr><td>13</td><td>9</td></tr><tr><td>9</td><td>13</td></tr></table>
-  = <table class="mx"><tr><td><span class="fr"><span>13</span><span>2</span></span></td><td><span class="fr"><span>9</span><span>2</span></span></td></tr><tr><td><span class="fr"><span>9</span><span>2</span></span></td><td><span class="fr"><span>13</span><span>2</span></span></td></tr></table>
+  S<sub>w</sub> = <span class="fr"><span>1</span><span>2</span></span> <table class="mx" role="presentation"><tr><td>13</td><td>9</td></tr><tr><td>9</td><td>13</td></tr></table>
+  = <table class="mx" role="presentation"><tr><td><span class="fr"><span>13</span><span>2</span></span></td><td><span class="fr"><span>9</span><span>2</span></span></td></tr><tr><td><span class="fr"><span>9</span><span>2</span></span></td><td><span class="fr"><span>13</span><span>2</span></span></td></tr></table>
 </div>
 
 <p>Η ορίζουσα του S<sub>w</sub> είναι</p>
@@ -134,21 +135,21 @@
 
 <div class="eq">
   S<sub>w</sub><sup>−1</sup> = <span class="fr"><span>1</span><span>22</span></span>
-  <table class="mx"><tr><td><span class="fr"><span>13</span><span>2</span></span></td><td>−<span class="fr"><span>9</span><span>2</span></span></td></tr><tr><td>−<span class="fr"><span>9</span><span>2</span></span></td><td><span class="fr"><span>13</span><span>2</span></span></td></tr></table>
-  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx"><tr><td>13</td><td>−9</td></tr><tr><td>−9</td><td>13</td></tr></table>
+  <table class="mx" role="presentation"><tr><td><span class="fr"><span>13</span><span>2</span></span></td><td>−<span class="fr"><span>9</span><span>2</span></span></td></tr><tr><td>−<span class="fr"><span>9</span><span>2</span></span></td><td><span class="fr"><span>13</span><span>2</span></span></td></tr></table>
+  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx" role="presentation"><tr><td>13</td><td>−9</td></tr><tr><td>−9</td><td>13</td></tr></table>
 </div>
 
 <p>Άρα το διάνυσμα προβολής είναι</p>
 
 <div class="eq">
   w = S<sub>w</sub><sup>−1</sup> (μ<sub>1</sub> − μ<sub>2</sub>)
-  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx"><tr><td>13</td><td>−9</td></tr><tr><td>−9</td><td>13</td></tr></table> <table class="mx"><tr><td>−15</td></tr><tr><td>−10</td></tr></table>
-  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx"><tr><td>13·(−15) + (−9)·(−10)</td></tr><tr><td>(−9)·(−15) + 13·(−10)</td></tr></table>
+  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx" role="presentation"><tr><td>13</td><td>−9</td></tr><tr><td>−9</td><td>13</td></tr></table> <table class="mx" role="presentation"><tr><td>−15</td></tr><tr><td>−10</td></tr></table>
+  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx" role="presentation"><tr><td>13·(−15) + (−9)·(−10)</td></tr><tr><td>(−9)·(−15) + 13·(−10)</td></tr></table>
 </div>
 <div class="eq">
-  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx"><tr><td>−195 + 90</td></tr><tr><td>135 − 130</td></tr></table>
-  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx"><tr><td>−105</td></tr><tr><td>5</td></tr></table>
-  = <table class="mx"><tr><td>−2,3864</td></tr><tr><td>0,1136</td></tr></table>
+  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx" role="presentation"><tr><td>−195 + 90</td></tr><tr><td>135 − 130</td></tr></table>
+  = <span class="fr"><span>1</span><span>44</span></span> <table class="mx" role="presentation"><tr><td>−105</td></tr><tr><td>5</td></tr></table>
+  = <table class="mx" role="presentation"><tr><td>−2,3864</td></tr><tr><td>0,1136</td></tr></table>
 </div>
 
 <p>Η κατεύθυνση του w είναι αυτή του διανύσματος [−21 1]<sup><i>T</i></sup>, δηλαδή σχεδόν παράλληλη με τον οριζόντιο άξονα. Παρότι η διαφορά των μέσων τιμών έχει μεγάλη συνιστώσα και στους δύο άξονες, η κλάση ω<sub>1</sub> έχει μεγάλη διασπορά κατά μήκος της διαγωνίου (ισχυρή θετική συσχέτιση των δύο χαρακτηριστικών), οπότε ο πολλαπλασιασμός με τον S<sub>w</sub><sup>−1</sup> στρέφει την προβολή μακριά από τη διεύθυνση αυτή.</p>
@@ -169,13 +170,13 @@ w = (inv(Sw))*d;</pre>
 
 <p>Για το 1<sup>ο</sup> μέρος εφαρμόσαμε τον αλγόριθμο LDA σε ένα σύνολο από τεχνητά δεδομένα και απεικονίζονται παρακάτω:</p>
 
-<figure class="w50"><img src="figures/lda-data.jpg"></figure>
+<figure class="w50"><img src="figures/lda-data.jpg" alt="Συνθετικά δείγματα των δύο κλάσεων πριν από την προβολή LDA."></figure>
 
 <p>Μετά, εφαρμόσαμε τον αλγόριθμο του fisher Linear Discriminant, με σκοπό τη μείωση των διαστάσεων και την εύκολη διάκρισή τους σε 2 κατηγορίες. Αφού αφαιρέσουμε από τα δείγματα κάθε κλάσης τη μέση τιμή της, υπολογίζουμε τους πίνακες σκέδασης S<sub>1</sub> και S<sub>2</sub>, τον S<sub>w</sub> = S<sub>1</sub> + S<sub>2</sub> και το διάνυσμα προβολής v = S<sub>w</sub><sup>−1</sup>(μ<sub>1</sub> − μ<sub>2</sub>), το οποίο κανονικοποιούμε ώστε να έχει μοναδιαίο μέτρο. Για τα δεδομένα μας προκύπτει v = [−0,5602 0,8284]. Όπως και στην 1<sup>η</sup> άσκηση, στο διάνυσμα που βρέθηκε από τον αλγόριθμο προβάλλουμε και ανακτούμε τα δεδομένα πάνω σε αυτό το διάνυσμα. Την ίδια διαδικασία ακολουθούμε και με τη μέθοδο PCA, όπου η πρώτη κύρια συνιστώσα είναι η u<sub>1</sub> = [−0,7071 −0,7071] και εξηγεί το 73,25% της διακύμανσης.</p>
 
 <figure>
   <div class="grid2">
-    <img src="figures/lda-fisher-projection.png"><img src="figures/lda-pca-projection.jpg">
+    <img src="figures/lda-fisher-projection.png" alt="Προβολή και ανακατασκευή των δειγμάτων στην κατεύθυνση LDA."><img src="figures/lda-pca-projection.jpg" alt="Προβολή και ανακατασκευή των δειγμάτων στην πρώτη κύρια συνιστώσα PCA.">
   </div>
   <figcaption>Προβολή των δειγμάτων στη μία διάσταση. Αριστερά: στην κατεύθυνση του LDA. Δεξιά: στην πρώτη κύρια συνιστώσα του PCA.</figcaption>
 </figure>
@@ -192,7 +193,7 @@ w = (inv(Sw))*d;</pre>
 
 <figure>
   <div class="grid2">
-    <img src="figures/iris-features.jpg"><img src="figures/iris-lda.png">
+    <img src="figures/iris-features.jpg" alt="Τα δύο πρώτα κανονικοποιημένα χαρακτηριστικά των δειγμάτων Iris, ανά είδος."><img src="figures/iris-lda.png" alt="Δείγματα Iris μετά την προβολή στα δύο διανύσματα LDA, χρωματισμένα ανά είδος.">
   </div>
   <figcaption>Αριστερά: τα δύο πρώτα (κανονικοποιημένα) χαρακτηριστικά του Iris. Δεξιά: τα δείγματα μετά την προβολή στα δύο διανύσματα του LDA (μπλε: setosa, κόκκινο: versicolor, πράσινο: virginica).</figcaption>
 </figure>
@@ -210,16 +211,16 @@ w = (inv(Sw))*d;</pre>
 
 <figure>
   <div class="grid3">
-    <img src="figures/aspect-hist-all.png"><img src="figures/aspect-hist-c1.png"><img src="figures/aspect-hist-c2.png">
+    <img src="figures/aspect-hist-all.png" alt="Ιστόγραμμα λόγου όψεως για τα ψηφία 1 και 2 μαζί, σε τρία διαστήματα."><img src="figures/aspect-hist-c1.png" alt="Ιστόγραμμα λόγου όψεως για την κλάση C1, ψηφίο 1, σε τρία διαστήματα."><img src="figures/aspect-hist-c2.png" alt="Ιστόγραμμα λόγου όψεως για την κλάση C2, ψηφίο 2, σε τρία διαστήματα.">
   </div>
   <figcaption>Ιστογράμματα του aspect ratio με 3 bins: και οι δύο κλάσεις μαζί, κλάση C<sub>1</sub> (ψηφίο 1) και κλάση C<sub>2</sub> (ψηφίο 2).</figcaption>
 </figure>
 
 <table class="data">
-  <tr><th></th><th>Low</th><th>Medium</th><th>High</th><th>Σύνολο</th></tr>
-  <tr><td>C<sub>1</sub> (ψηφίο 1)</td><td>6393</td><td>349</td><td>0</td><td>6742</td></tr>
-  <tr><td>C<sub>2</sub> (ψηφίο 2)</td><td>1473</td><td>4402</td><td>83</td><td>5958</td></tr>
-  <tr><td>C<sub>1</sub> και C<sub>2</sub></td><td>7866</td><td>4751</td><td>83</td><td>12700</td></tr>
+  <tr><th scope="col">Κλάση</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">Σύνολο</th></tr>
+  <tr><th class="rowhead" scope="row">C<sub>1</sub> (ψηφίο 1)</th><td>6393</td><td>349</td><td>0</td><td>6742</td></tr>
+  <tr><th class="rowhead" scope="row">C<sub>2</sub> (ψηφίο 2)</th><td>1473</td><td>4402</td><td>83</td><td>5958</td></tr>
+  <tr><th class="rowhead" scope="row">C<sub>1</sub> και C<sub>2</sub></th><td>7866</td><td>4751</td><td>83</td><td>12700</td></tr>
   <caption>Πλήθος εικόνων ανά υποδιάστημα.</caption>
 </table>
 
@@ -231,10 +232,10 @@ P(C<sub>1</sub>) = 6742/12700 = 0,5309 και P(C<sub>2</sub>) = 5958/12700 = 0,
 <p><b>Likelihoods.</b> Είναι το ποσοστό των εικόνων της κάθε κλάσης που πέφτει σε κάθε υποδιάστημα, π.χ. P(L|C<sub>1</sub>) = 6393/6742:</p>
 
 <table class="data">
-  <tr><th></th><th>X = L</th><th>X = M</th><th>X = H</th></tr>
-  <tr><td>P(X|C<sub>1</sub>)</td><td>0,9482</td><td>0,0518</td><td>0,0000</td></tr>
-  <tr><td>P(X|C<sub>2</sub>)</td><td>0,2472</td><td>0,7388</td><td>0,0139</td></tr>
-  <tr><td>P(X) (evidence)</td><td>0,6194</td><td>0,3741</td><td>0,0065</td></tr>
+  <tr><th scope="col">Πιθανότητα</th><th scope="col">X = L</th><th scope="col">X = M</th><th scope="col">X = H</th></tr>
+  <tr><th class="rowhead" scope="row">P(X|C<sub>1</sub>)</th><td>0,9482</td><td>0,0518</td><td>0,0000</td></tr>
+  <tr><th class="rowhead" scope="row">P(X|C<sub>2</sub>)</th><td>0,2472</td><td>0,7388</td><td>0,0139</td></tr>
+  <tr><th class="rowhead" scope="row">P(X) (evidence)</th><td>0,6194</td><td>0,3741</td><td>0,0065</td></tr>
 </table>
 
 <p><b>Evidence.</b> Προκύπτει από το θεώρημα ολικής πιθανότητας,
@@ -267,10 +268,10 @@ P(X) = P(X|C<sub>1</sub>)P(C<sub>1</sub>) + P(X|C<sub>2</sub>)P(C<sub>2</sub>), 
 <p>και το σύνορο απόφασης είναι τα σημεία x = [x<sub>1</sub> x<sub>2</sub>]<sup><i>T</i></sup> για τα οποία g<sub>1</sub>(x) = g<sub>2</sub>(x). Για τους πίνακες της άσκησης έχουμε |Σ<sub>1</sub>| = |Σ<sub>2</sub>| = 1,2<sup>2</sup> − 0,4<sup>2</sup> = 1,28 και</p>
 
 <div class="eq">
-  Σ<sub>1</sub><sup>−1</sup> = <span class="fr"><span>1</span><span>1,28</span></span> <table class="mx"><tr><td>1,2</td><td>0,4</td></tr><tr><td>0,4</td><td>1,2</td></tr></table>
-  = <table class="mx"><tr><td>0,9375</td><td>0,3125</td></tr><tr><td>0,3125</td><td>0,9375</td></tr></table>,
+  Σ<sub>1</sub><sup>−1</sup> = <span class="fr"><span>1</span><span>1,28</span></span> <table class="mx" role="presentation"><tr><td>1,2</td><td>0,4</td></tr><tr><td>0,4</td><td>1,2</td></tr></table>
+  = <table class="mx" role="presentation"><tr><td>0,9375</td><td>0,3125</td></tr><tr><td>0,3125</td><td>0,9375</td></tr></table>,
   &emsp;
-  Σ<sub>2</sub><sup>−1</sup> = <table class="mx"><tr><td>0,9375</td><td>−0,3125</td></tr><tr><td>−0,3125</td><td>0,9375</td></tr></table>
+  Σ<sub>2</sub><sup>−1</sup> = <table class="mx" role="presentation"><tr><td>0,9375</td><td>−0,3125</td></tr><tr><td>−0,3125</td><td>0,9375</td></tr></table>
 </div>
 
 <p>Οι όροι με τις ορίζουσες είναι ίσοι και απλοποιούνται, οπότε η συνθήκη g<sub>1</sub>(x) = g<sub>2</sub>(x) γράφεται</p>
@@ -302,7 +303,7 @@ P(X) = P(X|C<sub>1</sub>)P(C<sub>1</sub>) + P(X|C<sub>2</sub>)P(C<sub>2</sub>), 
 
 <p>Η γραφική που φαίνεται παρακάτω απαντά στα ερωτήματα b και c της άσκησης. Με κόκκινο σχεδιάζονται οι ισοϋψείς της p(x|ω<sub>1</sub>), με μπλε της p(x|ω<sub>2</sub>) και με τα υπόλοιπα χρώματα τα σύνορα απόφασης για τις πέντε τιμές της P(ω<sub>1</sub>).</p>
 
-<figure class="w60"><img src="figures/bayes-different-cov.png"></figure>
+<figure class="w60"><img src="figures/bayes-different-cov.png" alt="Ισοϋψείς των δύο Gaussian κατανομών και καμπύλα σύνορα απόφασης για διαφορετικές εκ των προτέρων πιθανότητες."></figure>
 
 <h4>d) Σχολιασμός</h4>
 
@@ -311,9 +312,9 @@ P(X) = P(X|C<sub>1</sub>)P(C<sub>1</sub>) + P(X|C<sub>2</sub>)P(C<sub>2</sub>), 
 <p>Η εκ των προτέρων πιθανότητα δεν αλλάζει τη μορφή του συνόρου αλλά μόνο τη σταθερά c, η οποία παίρνει τις παρακάτω τιμές. Όσο αυξάνεται η P(ω<sub>1</sub>), η υπερβολή απομακρύνεται από το μ<sub>1</sub> και πλησιάζει το μ<sub>2</sub>, δηλαδή μεγαλώνει η περιοχή απόφασης της πιο πιθανής κλάσης σε βάρος της άλλης. Για P(ω<sub>1</sub>) = P(ω<sub>2</sub>) = 0,5 ο λογάριθμος μηδενίζεται και το σύνορο εξαρτάται μόνο από τις πιθανοφάνειες.</p>
 
 <table class="data">
-  <tr><th>P(ω<sub>1</sub>)</th><th>0,1</th><th>0,25</th><th>0,5</th><th>0,75</th><th>0,9</th></tr>
-  <tr><td>Σ<sub>1</sub> ≠ Σ<sub>2</sub>: x<sub>1</sub>x<sub>2</sub> = c</td><td>14,484</td><td>16,242</td><td>18</td><td>19,758</td><td>21,516</td></tr>
-  <tr><td>Σ<sub>1</sub> = Σ<sub>2</sub>: x<sub>1</sub> + x<sub>2</sub> = c</td><td>7,828</td><td>8,414</td><td>9</td><td>9,586</td><td>10,172</td></tr>
+  <tr><th scope="col">P(ω<sub>1</sub>)</th><th scope="col">0,1</th><th scope="col">0,25</th><th scope="col">0,5</th><th scope="col">0,75</th><th scope="col">0,9</th></tr>
+  <tr><th class="rowhead" scope="row">Σ<sub>1</sub> ≠ Σ<sub>2</sub>: x<sub>1</sub>x<sub>2</sub> = c</th><td>14,484</td><td>16,242</td><td>18</td><td>19,758</td><td>21,516</td></tr>
+  <tr><th class="rowhead" scope="row">Σ<sub>1</sub> = Σ<sub>2</sub>: x<sub>1</sub> + x<sub>2</sub> = c</th><td>7,828</td><td>8,414</td><td>9</td><td>9,586</td><td>10,172</td></tr>
   <caption>Η σταθερά c του συνόρου απόφασης για κάθε τιμή της P(ω<sub>1</sub>) (η δεύτερη γραμμή αφορά το ερώτημα e).</caption>
 </table>
 
@@ -322,7 +323,7 @@ P(X) = P(X|C<sub>1</sub>)P(C<sub>1</sub>) + P(X|C<sub>2</sub>)P(C<sub>2</sub>), 
 <p>Όταν Σ<sub>1</sub> = Σ<sub>2</sub> = Σ, ο τετραγωνικός όρος x<sup><i>T</i></sup>Σ<sup>−1</sup>x είναι κοινός στις g<sub>1</sub> και g<sub>2</sub> και απαλείφεται. Το σύνορο g<sub>1</sub>(x) = g<sub>2</sub>(x) γίνεται γραμμικό, w<sup><i>T</i></sup>x + w<sub>0</sub> = 0, με</p>
 
 <div class="eq">
-  w = Σ<sup>−1</sup>(μ<sub>1</sub> − μ<sub>2</sub>) = <table class="mx"><tr><td>0,9375</td><td>−0,3125</td></tr><tr><td>−0,3125</td><td>0,9375</td></tr></table> <table class="mx"><tr><td>−3</td></tr><tr><td>−3</td></tr></table> = <table class="mx"><tr><td>−1,875</td></tr><tr><td>−1,875</td></tr></table>
+  w = Σ<sup>−1</sup>(μ<sub>1</sub> − μ<sub>2</sub>) = <table class="mx" role="presentation"><tr><td>0,9375</td><td>−0,3125</td></tr><tr><td>−0,3125</td><td>0,9375</td></tr></table> <table class="mx" role="presentation"><tr><td>−3</td></tr><tr><td>−3</td></tr></table> = <table class="mx" role="presentation"><tr><td>−1,875</td></tr><tr><td>−1,875</td></tr></table>
 </div>
 <div class="eq">
   w<sub>0</sub> = −<span class="fr"><span>1</span><span>2</span></span> (μ<sub>1</sub><sup><i>T</i></sup>Σ<sup>−1</sup>μ<sub>1</sub> − μ<sub>2</sub><sup><i>T</i></sup>Σ<sup>−1</sup>μ<sub>2</sub>) + ln <span class="fr"><span>P(ω<sub>1</sub>)</span><span>P(ω<sub>2</sub>)</span></span>
@@ -340,7 +341,7 @@ P(X) = P(X|C<sub>1</sub>)P(C<sub>1</sub>) + P(X|C<sub>2</sub>)P(C<sub>2</sub>), 
 
 <p>και το δείγμα ταξινομείται στην ω<sub>1</sub> όταν το άθροισμα x<sub>1</sub> + x<sub>2</sub> είναι μικρότερο από το δεξί μέλος. Η γραφική παράσταση για αυτή την περίπτωση είναι η παρακάτω (τώρα και οι δύο κλάσεις έχουν ισοϋψείς με τον ίδιο προσανατολισμό):</p>
 
-<figure class="w60"><img src="figures/bayes-equal-cov.png"></figure>
+<figure class="w60"><img src="figures/bayes-equal-cov.png" alt="Ισοϋψείς κατανομών με κοινή συνδιακύμανση και παράλληλα γραμμικά σύνορα απόφασης για διαφορετικές prior πιθανότητες."></figure>
 
 <p>Το σύνορο απόφασης είναι πλέον ευθεία με κλίση −1, κάθετη στο διάνυσμα w. Εδώ το w έχει την ίδια διεύθυνση με το μ<sub>1</sub> − μ<sub>2</sub>, επειδή η διαφορά των μέσων τιμών είναι ιδιοδιάνυσμα του Σ. Για ίσες εκ των προτέρων πιθανότητες η ευθεία x<sub>1</sub> + x<sub>2</sub> = 9 περνά από το μέσο (4,5, 4,5) του τμήματος που ενώνει τις δύο μέσες τιμές. Όταν αλλάζει η P(ω<sub>1</sub>), η ευθεία μετατοπίζεται παράλληλα προς τον εαυτό της: για P(ω<sub>1</sub>) &gt; 0,5 πλησιάζει το μ<sub>2</sub> και για P(ω<sub>1</sub>) &lt; 0,5 το μ<sub>1</sub>, δηλαδή και πάλι μεγαλώνει η περιοχή της πιο πιθανής κλάσης. Οι τιμές της σταθεράς φαίνονται στη δεύτερη γραμμή του προηγούμενου πίνακα.</p>
 

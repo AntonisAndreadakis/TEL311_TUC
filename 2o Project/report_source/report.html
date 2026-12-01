@@ -18,6 +18,7 @@
   table { border-collapse: collapse; margin: 3mm auto 2mm; font-size: 10.5pt; break-inside: avoid; }
   th, td { border: 0.6pt solid #666; padding: 1.2mm 3.2mm; text-align: center; }
   th { background: #e9eef7; }
+  th.rowhead { background: transparent; font-weight: normal; }
   td { white-space: nowrap; }
   caption { caption-side: bottom; font-size: 9.5pt; color: #333; padding-top: 1.5mm; }
   .best { font-weight: bold; }
@@ -55,49 +56,49 @@
 <p>Στην άσκηση αυτή, ασχοληθήκαμε με την αναλυτική εύρεση της κλίσης σε ένα σύνολο <i>m</i> δεδομένων {(<b><i>x</i></b><sup>(1)</sup>, <i>y</i><sup>(1)</sup>), (<b><i>x</i></b><sup>(2)</sup>, <i>y</i><sup>(2)</sup>), … , (<b><i>x</i></b><sup>(<i>m</i>)</sup>, <i>y</i><sup>(<i>m</i>)</sup>)}, όπου <b><i>x</i></b><sup>(<i>i</i>)</sup> ∈ ℝ<sup><i>n</i>×1</sup> είναι τα διανύσματα χαρακτηριστικών και <i>y</i><sup>(<i>i</i>)</sup> ∈ {0,1} ορίζουν την κλάση κάθε δείγματος (labels).</p>
 
 <h4>A.</h4>
-<div class="eqimg"><img src="figures/orig-000.jpg"></div>
-<div class="eqimg"><img src="figures/orig-001.jpg"></div>
+<div class="eqimg"><img src="figures/orig-000.jpg" alt="Αναγωγή της λογιστικής συνάρτησης κόστους στη μορφή μέσου όρου των λογιστικών όρων, με χρήση της ταυτότητας sigmoid."></div>
+<div class="eqimg"><img src="figures/orig-001.jpg" alt="Παράγωγος του κόστους ως προς το διάνυσμα παραμέτρων θ, γραμμένη ως άθροισμα των σφαλμάτων πρόβλεψης επί τα χαρακτηριστικά."></div>
 
 <h4>B.</h4>
 <p class="lead">Χρησιμοποιώντας τη λογιστική παλινδρόμηση, για να προβλέψουμε αν ένας μαθητής γίνει δεκτός σε ένα πανεπιστήμιο, με βάση τους βαθμούς του σε 2 εξετάσεις, πήραμε τα παρακάτω αποτελέσματα. Αρχικά προβάλλουμε τα δεδομένα:</p>
-<figure class="plot"><img src="figures/orig-002.jpg"></figure>
+<figure class="plot"><img src="figures/orig-002.jpg" alt="Διάγραμμα των δεδομένων εισαγωγής μαθητών με βάση τους βαθμούς τους στις δύο εξετάσεις."></figure>
 
 <p class="lead">Υλοποιώντας τις συναρτήσεις που μας ζητήθηκαν και εκτελώντας τον κώδικα, είχαμε τα εξής αποτελέσματα:</p>
 <p class="lead">Κόστος και κλίση:</p>
-<figure class="shot"><img src="figures/orig-003.jpg"></figure>
+<figure class="shot"><img src="figures/orig-003.jpg" alt="Αποτελέσματα υπολογισμού του κόστους και της κλίσης της λογιστικής παλινδρόμησης."></figure>
 
 <p class="lead">Γράφημα από την plotDecisionBoundary:</p>
-<figure class="plot"><img src="figures/orig-004.jpg"></figure>
+<figure class="plot"><img src="figures/orig-004.jpg" alt="Γράφημα του ορίου απόφασης που προκύπτει από τη λογιστική παλινδρόμηση για την εισαγωγή στο πανεπιστήμιο."></figure>
 
 <p class="lead">Με βελτιστοποίηση:</p>
-<figure class="shot"><img src="figures/orig-005.jpg"></figure>
+<figure class="shot"><img src="figures/orig-005.jpg" alt="Έξοδος βελτιστοποίησης με τις παραμέτρους του προσαρμοσμένου μοντέλου."></figure>
 
 <p class="lead">Πρόβλεψη αν ο φοιτητής γίνει δεκτός:</p>
-<figure class="shot"><img src="figures/orig-006.jpg"></figure>
+<figure class="shot"><img src="figures/orig-006.jpg" alt="Πρόβλεψη πιθανότητας αποδοχής για το παράδειγμα μαθητή της άσκησης."></figure>
 
 <h3>2. Λογιστική Παλινδρόμηση με Ομαλοποίηση</h3>
 
 <p class="lead">Εδώ εφαρμόσαμε ομαλοποιημένη λογιστική παλινδρόμηση, για την πρόβλεψη ελέγχου ποιότητας στα μικροτσίπ μιας μονάδας κατασκευής. Αρχικά προβάλλουμε τα δεδομένα:</p>
-<figure class="plot"><img src="figures/orig-007.jpg"></figure>
+<figure class="plot"><img src="figures/orig-007.jpg" alt="Διάγραμμα των δειγμάτων ελέγχου μικροτσίπ, με διαφορετικό χρώμα για τα αποδεκτά και τα ελαττωματικά."></figure>
 <p>Με μαύρο απεικονίζονται όσα έχουν ελεγχθεί και είναι ποιοτικά, ενώ με κίτρινο όσα δεν είναι ποιοτικά.</p>
 
 <p class="lead">Προχωρώντας τον κώδικα έχουμε:</p>
-<figure class="shot"><img src="figures/orig-008.jpg"></figure>
-<figure class="shot"><img src="figures/orig-009.jpg"></figure>
+<figure class="shot"><img src="figures/orig-008.jpg" alt="Αποτελέσματα εκπαίδευσης του κανονικοποιημένου μοντέλου λογιστικής παλινδρόμησης."></figure>
+<figure class="shot"><img src="figures/orig-009.jpg" alt="Έξοδος εκτέλεσης για την κανονικοποιημένη λογιστική παλινδρόμηση και την ταξινόμηση των μικροτσίπ."></figure>
 
 <p class="lead">Και τα σύνορα απόφασης για διάφορες τιμές του λ:</p>
 <figure>
   <div class="grid2">
-    <div><img src="figures/orig-010.jpg">
+    <div><img src="figures/orig-010.jpg" alt="Όριο απόφασης για λ = 0, με ακρίβεια εκπαίδευσης 88,98%.">
       <p class="out">Train Accuracy: 88.983051</p>
       <p class="out exp">Expected accuracy (with lambda = 0): 89(approx)</p></div>
-    <div><img src="figures/orig-012.jpg">
+    <div><img src="figures/orig-012.jpg" alt="Όριο απόφασης για λ = 1, με ακρίβεια εκπαίδευσης 83,05%.">
       <p class="out">Train Accuracy: 83.050847</p>
       <p class="out exp">Expected accuracy (with lambda = 1): 83.1(approx)</p></div>
-    <div><img src="figures/orig-011.jpg">
+    <div><img src="figures/orig-011.jpg" alt="Όριο απόφασης για λ = 10, με ακρίβεια εκπαίδευσης 74,58%.">
       <p class="out">Train Accuracy: 74.576271</p>
       <p class="out exp">Expected accuracy (with lambda = 10): 74.6(approx)</p></div>
-    <div><img src="figures/orig-016.jpg">
+    <div><img src="figures/orig-016.jpg" alt="Όριο απόφασης για λ = 100, με ακρίβεια εκπαίδευσης 61,02%.">
       <p class="out">Train Accuracy: 61.016949</p>
       <p class="out exp">Expected accuracy (with lambda = 100): 61(approx)</p></div>
   </div>
@@ -106,37 +107,37 @@
 <h3>3. Εκτίμηση Παραμέτρων (Maximum Likelihood)</h3>
 
 <p class="lead">Ο M-L.E. είναι η λύση του ακόλουθου προβλήματος μεγιστοποίησης:</p>
-<div class="eqimg"><img src="figures/orig-013.jpg"></div>
+<div class="eqimg"><img src="figures/orig-013.jpg" alt="Ο εκτιμητής μέγιστης πιθανοφάνειας λ ορίζεται ως η τιμή που μεγιστοποιεί την πιθανοφάνεια l(λ; x₁, …, xₙ)."></div>
 <p class="lead">Η 1<sup>η</sup> συνθήκη για μέγιστο είναι:</p>
-<div class="eqimg"><img src="figures/orig-014.jpg"></div>
+<div class="eqimg"><img src="figures/orig-014.jpg" alt="Συνθήκη μεγίστου για την παράμετρο λ: η παράγωγος της πιθανοφάνειας ως προς λ είναι μηδέν."></div>
 <p class="lead">Η 1<sup>η</sup> παράγωγος της πιθανότητας log-likelihood, σε σχέση με την παράμετρο λ είναι:</p>
-<div class="eqimg"><img src="figures/orig-015.jpg"></div>
+<div class="eqimg"><img src="figures/orig-015.jpg" alt="Παράγωγος της λογαριθμικής πιθανοφάνειας Poisson ως προς λ, ίση με −n συν το άθροισμα των παρατηρήσεων διαιρεμένο με λ."></div>
 <p class="lead">Η παράγωγος της πιθανότητας πρέπει να είναι μηδέν, σύμφωνα με την συνθήκη που αναφέρουμε παραπάνω. Οπότε τελικά έχουμε:</p>
-<div class="eqimg"><img src="figures/orig-019.jpg"></div>
+<div class="eqimg"><img src="figures/orig-019.jpg" alt="Εξίσωση μηδενικής παραγώγου που δίνει τον εκτιμητή μέγιστης πιθανοφάνειας λ ως τον δειγματικό μέσο των παρατηρήσεων."></div>
 
 <p class="lead">Μια πιο ακριβής λύση είναι η εξής:</p>
-<div class="eqimg"><img src="figures/orig-020.jpg"></div>
-<div class="eqimg"><img src="figures/orig-021.jpg"></div>
+<div class="eqimg"><img src="figures/orig-020.jpg" alt="Παράδειγμα ανεξάρτητων δειγμάτων από κατανομή Poisson με παράμετρο λ και αντίστοιχη συνάρτηση πιθανοφάνειας."></div>
+<div class="eqimg"><img src="figures/orig-021.jpg" alt="Λογαριθμική πιθανοφάνεια Poisson και παραγωγισμός που οδηγεί στον εκτιμητή λ ίσο με τον μέσο όρο των παρατηρήσεων."></div>
 
 <h3>4. Εκτίμηση Παραμέτρων και Ταξινόμηση (ML - Naive Bayes Classifier)</h3>
 
 <p>Εδώ, υλοποιήσαμε τον naive Bayes ταξινομητή για αναγνώριση προτύπων. Τα ψηφία 0 έως 9 αντιστοιχούν σε 10 κλάσεις και κάθε δείγμα είναι αναπαράσταση μιας εικόνας με διαστάσεις 28x28. Στην περίπτωσή μας, υποθέτουμε ότι τα χαρακτηριστικά (εικονοστοιχεία-pixels) είναι ανεξάρτητα. Χρησιμοποιώντας την κατανομή Bernoulli, μοντελοποιούμε κάθε pixel από κάθε κλάση.</p>
 
 <h4>A.</h4>
-<div class="eqimg"><img src="figures/orig-023.jpg"></div>
-<div class="eqimg"><img src="figures/orig-024.jpg" style="width: 105mm"></div>
+<div class="eqimg"><img src="figures/orig-023.jpg" alt="Πιθανοφάνεια Bernoulli για τα pixels ενός ψηφίου, λογαριθμική πιθανοφάνεια και συνθήκη μέγιστης πιθανοφάνειας για την πιθανότητα κάθε pixel."></div>
+<div class="eqimg"><img src="figures/orig-024.jpg" alt="Εκτίμηση μέγιστης πιθανοφάνειας για την πιθανότητα ενεργοποίησης pixel: πλήθος ενεργών εμφανίσεων του pixel προς πλήθος δειγμάτων." style="width: 105mm"></div>
 
 <h4>B.</h4>
 <p class="lead">Παρακάτω στα γραφήματα, χρησιμοποιώντας τα δοσμένα δείγματα εκπαίδευσης, για κάθε ψηφίο χρησιμοποιούμε τους εκτιμητές μέγιστης πιθανοφάνειας. Τρέχοντας τον κώδικα που δόθηκε ως παράδειγμα είχαμε την εξής εικόνα:</p>
-<figure class="plot"><img src="figures/orig-022.jpg" style="width: 90mm"></figure>
+<figure class="plot"><img src="figures/orig-022.jpg" alt="Εικόνα χειρόγραφου ψηφίου 3 από τα δεδομένα ελέγχου MNIST." style="width: 90mm"></figure>
 
 <p class="lead">Μετά την εκπαίδευση κάθε ψηφίου, χρησιμοποιώντας την κατανομή Bernoulli έχουμε:</p>
 <figure>
   <div class="grid3">
-    <img src="figures/orig-025.jpg"><img src="figures/orig-026.jpg"><img src="figures/orig-027.jpg">
-    <img src="figures/orig-028.jpg"><img src="figures/orig-029.jpg"><img src="figures/orig-030.jpg">
-    <img src="figures/orig-031.jpg"><img src="figures/orig-032.jpg"><img src="figures/orig-033.jpg">
-    <img src="figures/orig-034.jpg">
+    <img src="figures/orig-025.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 0."><img src="figures/orig-026.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 1."><img src="figures/orig-027.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 2.">
+    <img src="figures/orig-028.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 3."><img src="figures/orig-029.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 4."><img src="figures/orig-030.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 5.">
+    <img src="figures/orig-031.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 6."><img src="figures/orig-032.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 7."><img src="figures/orig-033.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 8.">
+    <img src="figures/orig-034.jpg" alt="Χάρτης μέγιστης πιθανοφάνειας Bernoulli των pixels για το ψηφίο 9.">
   </div>
 </figure>
 
@@ -152,22 +153,22 @@
 
 <p class="lead">Ο πίνακας confusion matrix (πλήθος δειγμάτων, 500 δείγματα ελέγχου ανά ψηφίο) είναι:</p>
 <table class="cm">
-  <tr><th rowspan="2">Πραγματικό ψηφίο</th><th colspan="10">Ταξινομήθηκε ως</th></tr>
-  <tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
-  <tr><th>0</th><td class="d">441</td><td>0</td><td>1</td><td>0</td><td>2</td><td>30</td><td>13</td><td>0</td><td>12</td><td>1</td></tr>
-  <tr><th>1</th><td>0</td><td class="d">472</td><td>2</td><td>3</td><td>0</td><td>13</td><td>4</td><td>0</td><td>6</td><td>0</td></tr>
-  <tr><th>2</th><td>8</td><td>12</td><td class="d">376</td><td>37</td><td>8</td><td>2</td><td>8</td><td>13</td><td>32</td><td>4</td></tr>
-  <tr><th>3</th><td>1</td><td>10</td><td>4</td><td class="d">416</td><td>5</td><td>23</td><td>5</td><td>13</td><td>10</td><td>13</td></tr>
-  <tr><th>4</th><td>1</td><td>1</td><td>7</td><td>0</td><td class="d">371</td><td>5</td><td>13</td><td>3</td><td>5</td><td>94</td></tr>
-  <tr><th>5</th><td>14</td><td>2</td><td>3</td><td>67</td><td>19</td><td class="d">346</td><td>7</td><td>6</td><td>16</td><td>20</td></tr>
-  <tr><th>6</th><td>7</td><td>9</td><td>28</td><td>0</td><td>6</td><td>33</td><td class="d">414</td><td>0</td><td>3</td><td>0</td></tr>
-  <tr><th>7</th><td>1</td><td>19</td><td>8</td><td>3</td><td>16</td><td>0</td><td>0</td><td class="d">396</td><td>10</td><td>47</td></tr>
-  <tr><th>8</th><td>5</td><td>16</td><td>13</td><td>49</td><td>11</td><td>18</td><td>1</td><td>3</td><td class="d">349</td><td>35</td></tr>
-  <tr><th>9</th><td>3</td><td>8</td><td>3</td><td>8</td><td>50</td><td>7</td><td>0</td><td>6</td><td>5</td><td class="d">410</td></tr>
+  <tr><th rowspan="2" scope="col">Πραγματικό ψηφίο</th><th colspan="10" scope="colgroup">Ταξινομήθηκε ως</th></tr>
+  <tr><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr>
+  <tr><th scope="row">0</th><td class="d">441</td><td>0</td><td>1</td><td>0</td><td>2</td><td>30</td><td>13</td><td>0</td><td>12</td><td>1</td></tr>
+  <tr><th scope="row">1</th><td>0</td><td class="d">472</td><td>2</td><td>3</td><td>0</td><td>13</td><td>4</td><td>0</td><td>6</td><td>0</td></tr>
+  <tr><th scope="row">2</th><td>8</td><td>12</td><td class="d">376</td><td>37</td><td>8</td><td>2</td><td>8</td><td>13</td><td>32</td><td>4</td></tr>
+  <tr><th scope="row">3</th><td>1</td><td>10</td><td>4</td><td class="d">416</td><td>5</td><td>23</td><td>5</td><td>13</td><td>10</td><td>13</td></tr>
+  <tr><th scope="row">4</th><td>1</td><td>1</td><td>7</td><td>0</td><td class="d">371</td><td>5</td><td>13</td><td>3</td><td>5</td><td>94</td></tr>
+  <tr><th scope="row">5</th><td>14</td><td>2</td><td>3</td><td>67</td><td>19</td><td class="d">346</td><td>7</td><td>6</td><td>16</td><td>20</td></tr>
+  <tr><th scope="row">6</th><td>7</td><td>9</td><td>28</td><td>0</td><td>6</td><td>33</td><td class="d">414</td><td>0</td><td>3</td><td>0</td></tr>
+  <tr><th scope="row">7</th><td>1</td><td>19</td><td>8</td><td>3</td><td>16</td><td>0</td><td>0</td><td class="d">396</td><td>10</td><td>47</td></tr>
+  <tr><th scope="row">8</th><td>5</td><td>16</td><td>13</td><td>49</td><td>11</td><td>18</td><td>1</td><td>3</td><td class="d">349</td><td>35</td></tr>
+  <tr><th scope="row">9</th><td>3</td><td>8</td><td>3</td><td>8</td><td>50</td><td>7</td><td>0</td><td>6</td><td>5</td><td class="d">410</td></tr>
 </table>
 
 <p class="lead">Διαιρώντας κάθε γραμμή με το πλήθος των δειγμάτων ελέγχου του ψηφίου (500), το στοιχείο (<i>i</i>, <i>j</i>) δείχνει πόσο συχνά το ψηφίο <i>i</i> ταξινομείται ως ψηφίο <i>j</i>. Η γραφική απεικόνιση του κανονικοποιημένου πίνακα είναι η παρακάτω:</p>
-<figure class="plot"><img src="figures/nb-confusion.png" style="width: 100mm"></figure>
+<figure class="plot"><img src="figures/nb-confusion.png" alt="Κανονικοποιημένος πίνακας σύγχυσης για την ταξινόμηση των ψηφίων 0–9· η κύρια διαγώνιος δείχνει τις σωστές ταξινομήσεις." style="width: 100mm"></figure>
 
 <p>Παρατηρούμε ότι ο πίνακας έχει πλέον έντονη διαγώνιο. Το ψηφίο που αναγνωρίζεται καλύτερα είναι το 1 (94.4%) και ακολουθεί το 0 (88.2%), ενώ τα δυσκολότερα είναι το 5 (69.2%) και το 8 (69.8%). Τα περισσότερα λάθη γίνονται ανάμεσα σε ψηφία με παρόμοιο σχήμα: το 4 ταξινομείται ως 9 σε 94 δείγματα (18.8%) και το 9 ως 4 σε 50 (10%), το 5 ως 3 σε 67 (13.4%), το 8 ως 3 σε 49 (9.8%) και το 7 ως 9 σε 47 (9.4%). Αυτό είναι αναμενόμενο, αφού τα μοντέλα των ψηφίων αυτών (εικόνες του ερωτήματος B) επικαλύπτονται σε μεγάλο μέρος των pixels και η υπόθεση της ανεξαρτησίας των pixels δεν λαμβάνει υπόψη το σχήμα του ψηφίου συνολικά.</p>
 
@@ -182,7 +183,7 @@
 <h4>Α. Η πυκνότητα p(μ | H(n))</h4>
 
 <p class="lead">Για σ<sub>0</sub><sup>2</sup> = 10σ<sup>2</sup> σχεδιάσαμε σε κοινό γράφημα τη δεσμευμένη πυκνότητα πιθανότητας <i>p</i>(μ | <i>H</i>(<i>n</i>)), καθώς το <i>n</i> μεταβάλλεται από 1 έως 25:</p>
-<figure class="plot"><img src="figures/bayes-a.png"></figure>
+<figure class="plot"><img src="figures/bayes-a.png" alt="Εκ των υστέρων πυκνότητες p(μ | H(n)) για n από 1 έως 25 και αρχική διασπορά σ₀² = 10σ²."></figure>
 
 <p>Για <i>n</i> = 1 η κατανομή είναι πλατιά (μ<sub>1</sub> = 2.8912, σ<sub>1</sub> = 1.1918), αφού έχουμε μόνο μία μέτρηση. Όσο αυξάνεται το <i>n</i>, η καμπύλη στενεύει και ψηλώνει και το κέντρο της πλησιάζει τον μέσο όρο των μετρήσεων: για <i>n</i> = 5 έχουμε μ<sub>5</sub> = 4.2445 και σ<sub>5</sub> = 0.5535, ενώ για <i>n</i> = 25 έχουμε μ<sub>25</sub> = 4.8480 και σ<sub>25</sub> = 0.2495. Δηλαδή η αβεβαιότητα για το μ μειώνεται καθώς βλέπουμε περισσότερα δεδομένα. Επειδή το σ<sub>0</sub><sup>2</sup> είναι μεγάλο, η εκ των προτέρων πληροφορία (μ<sub>0</sub> = 0) επηρεάζει ελάχιστα το αποτέλεσμα.</p>
 
@@ -193,19 +194,19 @@
 <p class="lead">Στη διασπορά σ<sup>2</sup> των μετρήσεων προστίθεται δηλαδή η αβεβαιότητα σ<sub><i>n</i></sub><sup>2</sup> που έχουμε για το μ. Τα γραφήματα για <i>n</i> = 1, …, 25 και για τις τέσσερις τιμές του σ<sub>0</sub><sup>2</sup> είναι:</p>
 <figure>
   <div class="grid2">
-    <img src="figures/bayes-b10.png"><img src="figures/bayes-b1.png">
-    <img src="figures/bayes-b01.png"><img src="figures/bayes-b001.png">
+    <img src="figures/bayes-b10.png" alt="Πυκνότητες p(x | H(n)) για n = 1–25, με σ₀² = 10σ²."><img src="figures/bayes-b1.png" alt="Πυκνότητες p(x | H(n)) για n = 1–25, με σ₀² = σ².">
+    <img src="figures/bayes-b01.png" alt="Πυκνότητες p(x | H(n)) για n = 1–25, με σ₀² = 0,1σ²."><img src="figures/bayes-b001.png" alt="Πυκνότητες p(x | H(n)) για n = 1–25, με σ₀² = 0,01σ².">
   </div>
   <figcaption>Η πυκνότητα <i>p</i>(<i>x</i> | <i>H</i>(<i>n</i>)), <i>n</i> = 1, …, 25, για σ<sub>0</sub><sup>2</sup> = 10σ<sup>2</sup> (πάνω αριστερά), σ<sub>0</sub><sup>2</sup> = σ<sup>2</sup> (πάνω δεξιά), σ<sub>0</sub><sup>2</sup> = 0.1σ<sup>2</sup> (κάτω αριστερά) και σ<sub>0</sub><sup>2</sup> = 0.01σ<sup>2</sup> (κάτω δεξιά).</figcaption>
 </figure>
 
 <table>
-  <tr><th rowspan="2">σ<sub>0</sub><sup>2</sup></th><th colspan="2"><i>n</i> = 1</th><th colspan="2"><i>n</i> = 5</th><th colspan="2"><i>n</i> = 25</th></tr>
-  <tr><th>μέση τιμή</th><th>τυπ. απόκλιση</th><th>μέση τιμή</th><th>τυπ. απόκλιση</th><th>μέση τιμή</th><th>τυπ. απόκλιση</th></tr>
-  <tr><td>10σ<sup>2</sup></td><td>2.8912</td><td>1.7271</td><td>4.2445</td><td>1.3671</td><td>4.8480</td><td>1.2747</td></tr>
-  <tr><td>σ<sup>2</sup></td><td>1.5901</td><td>1.5309</td><td>3.6079</td><td>1.3502</td><td>4.6802</td><td>1.2738</td></tr>
-  <tr><td>0.1σ<sup>2</sup></td><td>0.2891</td><td>1.3056</td><td>1.4431</td><td>1.2910</td><td>3.4767</td><td>1.2677</td></tr>
-  <tr><td>0.01σ<sup>2</sup></td><td>0.0315</td><td>1.2562</td><td>0.2062</td><td>1.2559</td><td>0.9735</td><td>1.2550</td></tr>
+  <tr><th rowspan="2" scope="col">σ<sub>0</sub><sup>2</sup></th><th colspan="2" scope="colgroup"><i>n</i> = 1</th><th colspan="2" scope="colgroup"><i>n</i> = 5</th><th colspan="2" scope="colgroup"><i>n</i> = 25</th></tr>
+  <tr><th scope="col">μέση τιμή</th><th scope="col">τυπ. απόκλιση</th><th scope="col">μέση τιμή</th><th scope="col">τυπ. απόκλιση</th><th scope="col">μέση τιμή</th><th scope="col">τυπ. απόκλιση</th></tr>
+  <tr><th class="rowhead" scope="row">10σ<sup>2</sup></th><td>2.8912</td><td>1.7271</td><td>4.2445</td><td>1.3671</td><td>4.8480</td><td>1.2747</td></tr>
+  <tr><th class="rowhead" scope="row">σ<sup>2</sup></th><td>1.5901</td><td>1.5309</td><td>3.6079</td><td>1.3502</td><td>4.6802</td><td>1.2738</td></tr>
+  <tr><th class="rowhead" scope="row">0.1σ<sup>2</sup></th><td>0.2891</td><td>1.3056</td><td>1.4431</td><td>1.2910</td><td>3.4767</td><td>1.2677</td></tr>
+  <tr><th class="rowhead" scope="row">0.01σ<sup>2</sup></th><td>0.0315</td><td>1.2562</td><td>0.2062</td><td>1.2559</td><td>0.9735</td><td>1.2550</td></tr>
   <caption>Μέση τιμή και τυπική απόκλιση της <i>p</i>(<i>x</i> | <i>H</i>(<i>n</i>)).</caption>
 </table>
 
@@ -217,7 +218,7 @@
 
 <h4>Α.1 Σχεδίαση των δειγμάτων και διαισθητική λύση</h4>
 
-<figure class="plot"><img src="figures/svm6-a.png" style="width: 112mm">
+<figure class="plot"><img src="figures/svm6-a.png" alt="Δείγματα των δύο κλάσεων, βέλτιστο όριο SVM x₁ = 2 και όρια περιθωρίου x₁ = 1 και x₁ = 3." style="width: 112mm">
   <figcaption>Τα δείγματα της ω<sub>1</sub> (σταυροί) και της ω<sub>2</sub> (κύκλοι). Σε τετράγωνο είναι τα support vectors. Η συνεχής κατακόρυφη γραμμή είναι η ευθεία διαχωρισμού <i>x</i><sub>1</sub> = 2 και οι διακεκομμένες (<i>x</i><sub>1</sub> = 1 και <i>x</i><sub>1</sub> = 3) τα όρια του περιθωρίου.</figcaption>
 </figure>
 
@@ -239,7 +240,7 @@
 
 <h4>Β.1 Σχεδίαση των δειγμάτων</h4>
 
-<figure class="plot"><img src="figures/svm6-b-orig.png" style="width: 98mm">
+<figure class="plot"><img src="figures/svm6-b-orig.png" alt="Δείγματα των δύο κλάσεων στον αρχικό χώρο, όπου οι κλάσεις δεν διαχωρίζονται με ευθεία." style="width: 98mm">
   <figcaption>Τα δείγματα της ω<sub>1</sub> (σταυροί) και της ω<sub>2</sub> (κύκλοι) στον αρχικό χώρο.</figcaption>
 </figure>
 
@@ -250,15 +251,15 @@
 <p>Διαβάσαμε τον μετασχηματισμό της εκφώνησης ως Φ(<b><i>x</i></b>) = <b><i>x</i></b> − 4·‖<b><i>x</i></b>‖<sub>2</sub> − 4, δηλαδή από κάθε συνιστώσα του <b><i>x</i></b> αφαιρείται ο αριθμός 4‖<b><i>x</i></b>‖<sub>2</sub> + 4. Για τα δείγματα της ω<sub>1</sub> είναι ‖<b><i>x</i></b>‖<sub>2</sub> = 2√2, άρα αφαιρείται το 8√2 + 4 = 15.3137, ενώ για τα δείγματα της ω<sub>2</sub> είναι ‖<b><i>x</i></b>‖<sub>2</sub> = √2 και αφαιρείται το 4√2 + 4 = 9.6569. Τα νέα διανύσματα χαρακτηριστικών είναι:</p>
 
 <table>
-  <tr><th colspan="2">ω<sub>1</sub></th><th colspan="2">ω<sub>2</sub></th></tr>
-  <tr><th><b><i>x</i></b></th><th>Φ(<b><i>x</i></b>)</th><th><b><i>x</i></b></th><th>Φ(<b><i>x</i></b>)</th></tr>
+  <tr><th colspan="2" scope="colgroup">ω<sub>1</sub></th><th colspan="2" scope="colgroup">ω<sub>2</sub></th></tr>
+  <tr><th scope="col"><b><i>x</i></b></th><th scope="col">Φ(<b><i>x</i></b>)</th><th scope="col"><b><i>x</i></b></th><th scope="col">Φ(<b><i>x</i></b>)</th></tr>
   <tr><td>[2, 2]</td><td>[−13.3137, −13.3137]</td><td>[1, 1]</td><td>[−8.6569, −8.6569]</td></tr>
   <tr><td>[2, −2]</td><td>[−13.3137, −17.3137]</td><td>[1, −1]</td><td>[−8.6569, −10.6569]</td></tr>
   <tr><td>[−2, −2]</td><td>[−17.3137, −17.3137]</td><td>[−1, −1]</td><td>[−10.6569, −10.6569]</td></tr>
   <tr><td>[−2, 2]</td><td>[−17.3137, −13.3137]</td><td>[−1, 1]</td><td>[−10.6569, −8.6569]</td></tr>
 </table>
 
-<figure class="plot"><img src="figures/svm6-b-phi.png" style="width: 112mm">
+<figure class="plot"><img src="figures/svm6-b-phi.png" alt="Μετασχηματισμένα δείγματα των δύο κλάσεων, γραμμικό όριο SVM, περιθώρια και support vectors." style="width: 112mm">
   <figcaption>Τα μετασχηματισμένα δείγματα. Σε τετράγωνο είναι τα support vectors. Η συνεχής γραμμή είναι η ευθεία διαχωρισμού και οι διακεκομμένες, που περνούν από τα support vectors, τα όρια του περιθωρίου.</figcaption>
 </figure>
 
@@ -277,47 +278,47 @@
 <h3>7. Support Vector Machines (Εφαρμογή σε τεχνητό σύνολο δεδομένων)</h3>
 
 <p class="lead">Στην άσκηση αυτή, ασχοληθήκαμε με ένα πρόβλημα βελτιστοποίησης με περιορισμούς, χρησιμοποιώντας Support Vector Machines. Θέλουμε να προβλέψουμε τις τιμές <i>y</i><sup>(<i>i</i>)</sup> από τις αντίστοιχες τιμές <b><i>x</i></b><sup>(<i>i</i>)</sup>, <i>i</i> ∈ {1, …, <i>n</i>}. Αποθηκεύουμε όλα τα δεδομένα σε ένα πίνακα <i>X</i>, όπου οι γραμμές είναι τα δείγματα και οι στήλες τα χαρακτηριστικά. Αρχικά προβάλλουμε τα δεδομένα:</p>
-<figure class="plot"><img src="figures/orig-053.jpg" style="width: 100mm"></figure>
+<figure class="plot"><img src="figures/orig-053.jpg" alt="Αρχική απεικόνιση των δειγμάτων του τεχνητού συνόλου δεδομένων για την άσκηση SVM." style="width: 100mm"></figure>
 
 <p>Σε όλα τα μέρη της άσκησης, η μεγιστοποίηση της Λαγκρανζιανής του δυικού προβλήματος γράφεται ως ελαχιστοποίηση της ½<b>λ</b><sup>T</sup><i>H</i><b>λ</b> − Σ<sub><i>i</i></sub> λ<sup>(<i>i</i>)</sup>, με <i>H</i><sub><i>ij</i></sub> = <i>y</i><sup>(<i>i</i>)</sup><i>y</i><sup>(<i>j</i>)</sup><i>K</i>(<b><i>x</i></b><sup>(<i>i</i>)</sup>, <b><i>x</i></b><sup>(<i>j</i>)</sup>), ώστε να λυθεί με τη συνάρτηση <code>quadprog</code>. Support vectors θεωρούμε τα δείγματα με λ<sup>(<i>i</i>)</sup> &gt; 10<sup>−4</sup> (για <i>C</i> &lt; 1 το κατώφλι πολλαπλασιάζεται με το <i>C</i>). Τα βάρη υπολογίζονται από τη σχέση <b><i>w</i></b> = Σ<sub><i>i</i></sub> λ<sup>(<i>i</i>)</sup><i>y</i><sup>(<i>i</i>)</sup><b><i>x</i></b><sup>(<i>i</i>)</sup>, το bias ως ο μέσος όρος των <i>y</i><sup>(<i>k</i>)</sup> − <b><i>w</i></b>·<b><i>x</i></b><sup>(<i>k</i>)T</sup> στα support vectors που βρίσκονται πάνω στο περιθώριο, και το πλάτος της λωρίδας μεταξύ των support vectors ως 2/‖<b><i>w</i></b>‖. Τα αριθμητικά αποτελέσματα που ακολουθούν υπολογίστηκαν με τον επιλυτή <code>qp</code> του GNU Octave στη θέση της <code>quadprog</code> του MATLAB και ενδέχεται να διαφέρουν ελαφρά στο MATLAB.</p>
 
 <h4>Μέρος 1ο: Γραμμικά διαχωρίσιμα δείγματα</h4>
-<figure class="shot"><img src="figures/orig-054.jpg" style="width: 125mm"></figure>
+<figure class="shot"><img src="figures/orig-054.jpg" alt="Αποτελέσματα SVM αυστηρού περιθωρίου για τα 50 γραμμικά διαχωρίσιμα δείγματα." style="width: 125mm"></figure>
 
 <p>Χρησιμοποιούμε τα 50 πρώτα παραδείγματα του αρχείου <code>twofeature1.txt</code>, τα οποία είναι γραμμικά διαχωρίσιμα, και λύνουμε το πρόβλημα με μοναδικούς περιορισμούς λ<sup>(<i>i</i>)</sup> ≥ 0 και Σ<sub><i>i</i></sub> λ<sup>(<i>i</i>)</sup><i>y</i><sup>(<i>i</i>)</sup> = 0, χωρίς άνω φράγμα στα λ. Τα αποτελέσματα είναι:</p>
 
 <table>
-  <tr><th>Support vectors (δείκτες)</th><th>λ</th><th><b><i>w</i></b></th><th><i>w</i><sub>0</sub></th><th>Πλάτος λωρίδας</th></tr>
+  <tr><th scope="col">Support vectors (δείκτες)</th><th scope="col">λ</th><th scope="col"><b><i>w</i></b></th><th scope="col"><i>w</i><sub>0</sub></th><th scope="col">Πλάτος λωρίδας</th></tr>
   <tr><td>12, 13 (<i>y</i> = +1), 48 (<i>y</i> = −1)</td><td>6.3044, 1.6355, 7.9398</td><td>[2.5414, 3.0694]</td><td>−16.3162</td><td>0.5019</td></tr>
 </table>
 
-<figure class="plot"><img src="figures/svm7-part1.png" style="width: 112mm">
+<figure class="plot"><img src="figures/svm7-part1.png" alt="Γραμμή διαχωρισμού SVM και παράλληλες γραμμές περιθωρίου με κυκλωμένα support vectors για 50 δείγματα." style="width: 112mm">
   <figcaption>Η γραμμή διαχωρισμού (διακεκομμένη) και οι παράλληλες γραμμές που περνούν από τα support vectors (σε κύκλο), για τα 50 πρώτα παραδείγματα.</figcaption>
 </figure>
 
 <p>Η γραμμή διαχωρισμού είναι η 2.5414<i>x</i><sub>1</sub> + 3.0694<i>x</i><sub>2</sub> − 16.3162 = 0. Μόνο τρία δείγματα έχουν λ ≠ 0, δύο της κλάσης +1 και ένα της κλάσης −1, και βρίσκονται ακριβώς πάνω στις δύο παράλληλες γραμμές <b><i>w</i></b>·<b><i>x</i></b><sup>T</sup> + <i>w</i><sub>0</sub> = ±1. Όλα τα υπόλοιπα δείγματα βρίσκονται έξω από τη λωρίδα (η μικρότερη τιμή του <i>y</i><sup>(<i>i</i>)</sup>(<b><i>w</i></b>·<b><i>x</i></b><sup>(<i>i</i>)T</sup> + <i>w</i><sub>0</sub>) είναι 1) και κανένα δείγμα δεν ταξινομείται λάθος.</p>
 
 <h4>Μέρος 2ο: Μεταβλητές περιθωρίου (slack variables)</h4>
-<figure class="shot"><img src="figures/orig-060.jpg" style="width: 150mm"></figure>
+<figure class="shot"><img src="figures/orig-060.jpg" alt="Απεικόνιση των 51 δειγμάτων, συμπεριλαμβανομένου του απομακρυσμένου δείγματος της κλάσης +1." style="width: 150mm"></figure>
 
 <p>Επαναλάβαμε ό,τι και στο προηγούμενο μέρος, αλλά για όλα τα δεδομένα του αρχείου (51 παραδείγματα) και με τους περιορισμούς 0 ≤ λ<sup>(<i>i</i>)</sup> ≤ <i>C</i>. Το 51ο παράδειγμα ανήκει στην κλάση +1 αλλά βρίσκεται μακριά από τα υπόλοιπα δείγματα της κλάσης του, στο σημείο (0.09, 4.10). Για διάφορες τιμές του <i>C</i> πήραμε τα εξής αποτελέσματα:</p>
 
 <table>
-  <tr><th><i>C</i></th><th>Support vectors</th><th>από αυτά με λ = <i>C</i></th><th><b><i>w</i></b></th><th><i>w</i><sub>0</sub></th><th>Πλάτος λωρίδας</th><th>Λάθος ταξινομημένα</th></tr>
-  <tr><td>0.01</td><td>42</td><td>42</td><td>[0.1842, 0.2181]</td><td>−1.2426</td><td>7.0058</td><td>3</td></tr>
-  <tr><td>0.1</td><td>28</td><td>26</td><td>[0.7240, 1.0396]</td><td>−5.2272</td><td>1.5787</td><td>1</td></tr>
-  <tr><td>1</td><td>12</td><td>9</td><td>[1.4067, 2.1332]</td><td>−10.3450</td><td>0.7827</td><td>1</td></tr>
-  <tr><td>10</td><td>7</td><td>4</td><td>[2.0522, 4.1681]</td><td>−18.2454</td><td>0.4305</td><td>1</td></tr>
-  <tr><td>100</td><td>3</td><td>0</td><td>[4.6838, 13.0958]</td><td>−53.1565</td><td>0.1438</td><td>0</td></tr>
-  <tr><td>1000</td><td>3</td><td>0</td><td>[4.6838, 13.0958]</td><td>−53.1565</td><td>0.1438</td><td>0</td></tr>
-  <tr><td>10000</td><td>3</td><td>0</td><td>[4.6838, 13.0958]</td><td>−53.1565</td><td>0.1438</td><td>0</td></tr>
+  <tr><th scope="col"><i>C</i></th><th scope="col">Support vectors</th><th scope="col">από αυτά με λ = <i>C</i></th><th scope="col"><b><i>w</i></b></th><th scope="col"><i>w</i><sub>0</sub></th><th scope="col">Πλάτος λωρίδας</th><th scope="col">Λάθος ταξινομημένα</th></tr>
+  <tr><th class="rowhead" scope="row">0.01</th><td>42</td><td>42</td><td>[0.1842, 0.2181]</td><td>−1.2426</td><td>7.0058</td><td>3</td></tr>
+  <tr><th class="rowhead" scope="row">0.1</th><td>28</td><td>26</td><td>[0.7240, 1.0396]</td><td>−5.2272</td><td>1.5787</td><td>1</td></tr>
+  <tr><th class="rowhead" scope="row">1</th><td>12</td><td>9</td><td>[1.4067, 2.1332]</td><td>−10.3450</td><td>0.7827</td><td>1</td></tr>
+  <tr><th class="rowhead" scope="row">10</th><td>7</td><td>4</td><td>[2.0522, 4.1681]</td><td>−18.2454</td><td>0.4305</td><td>1</td></tr>
+  <tr><th class="rowhead" scope="row">100</th><td>3</td><td>0</td><td>[4.6838, 13.0958]</td><td>−53.1565</td><td>0.1438</td><td>0</td></tr>
+  <tr><th class="rowhead" scope="row">1000</th><td>3</td><td>0</td><td>[4.6838, 13.0958]</td><td>−53.1565</td><td>0.1438</td><td>0</td></tr>
+  <tr><th class="rowhead" scope="row">10000</th><td>3</td><td>0</td><td>[4.6838, 13.0958]</td><td>−53.1565</td><td>0.1438</td><td>0</td></tr>
   <caption>Αποτελέσματα του 2ου μέρους (51 παραδείγματα). Για <i>C</i> = 0.01 όλα τα support vectors έχουν λ = <i>C</i>, οπότε το <i>w</i><sub>0</sub> δεν ορίζεται μονοσήμαντα και παίρνουμε το μέσο του διαστήματος που επιτρέπουν οι συνθήκες ΚΚΤ.</caption>
 </table>
 
 <figure>
   <div class="grid2">
-    <img src="figures/svm7-part2-C0.01.png"><img src="figures/svm7-part2-C0.1.png">
-    <img src="figures/svm7-part2-C1.png"><img src="figures/svm7-part2-C100.png">
+    <img src="figures/svm7-part2-C0.01.png" alt="Όριο SVM και περιθώρια για C = 0,01· η πλατιά λωρίδα περιλαμβάνει μεγάλο μέρος των δειγμάτων."><img src="figures/svm7-part2-C0.1.png" alt="Όριο SVM, περιθώρια και support vectors για C = 0,1.">
+    <img src="figures/svm7-part2-C1.png" alt="Όριο SVM, περιθώρια και support vectors για C = 1."><img src="figures/svm7-part2-C100.png" alt="Όριο SVM και support vectors για C = 100, όπου όλα τα δείγματα ταξινομούνται σωστά.">
   </div>
   <figcaption>Η γραμμή διαχωρισμού (διακεκομμένη), οι παράλληλες γραμμές του περιθωρίου και τα support vectors (σε κύκλο) για <i>C</i> = 0.01, 0.1, 1 και 100. Για <i>C</i> = 0.01 η λωρίδα είναι πλατύτερη από την περιοχή των δεδομένων και οι γραμμές του περιθωρίου βρίσκονται έξω από το γράφημα.</figcaption>
 </figure>
@@ -329,19 +330,19 @@
 <p>Τα 100 παραδείγματα του αρχείου <code>twofeature2.txt</code> δεν είναι γραμμικά διαχωρίσιμα: τα δείγματα της κλάσης +1 βρίσκονται γύρω από την αρχή των αξόνων και περιβάλλονται από τα δείγματα της κλάσης −1. Προσθέτουμε λοιπόν σε κάθε παράδειγμα ως τρίτο χαρακτηριστικό το τετράγωνο του μέτρου του, (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) → (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>1</sub><sup>2</sup> + <i>x</i><sub>2</sub><sup>2</sup>), και λύνουμε το ίδιο δυικό πρόβλημα με το 2ο μέρος (0 ≤ λ<sup>(<i>i</i>)</sup> ≤ <i>C</i>) στα τρισδιάστατα πλέον δείγματα. Τα αποτελέσματα είναι:</p>
 
 <table>
-  <tr><th><i>C</i></th><th>Support vectors</th><th><b><i>w</i></b></th><th><i>w</i><sub>0</sub></th><th>Λάθος ταξινομημένα</th></tr>
-  <tr><td>0.1</td><td>61</td><td>[−0.0299, −0.1550, −1.7687]</td><td>1.1723</td><td>6</td></tr>
-  <tr><td>1</td><td>27</td><td>[−0.3886, −0.1391, −3.5127]</td><td>1.8639</td><td>3</td></tr>
-  <tr><td>10</td><td>15</td><td>[−0.7833, −0.3624, −6.0749]</td><td>2.9842</td><td>3</td></tr>
-  <tr><td>100</td><td>10</td><td>[−0.7149, −0.4661, −7.4458]</td><td>3.6608</td><td>3</td></tr>
-  <tr><td>1000</td><td>10</td><td>[−0.7149, −0.4661, −7.4458]</td><td>3.6608</td><td>3</td></tr>
-  <tr><td>10000</td><td>10</td><td>[−0.7149, −0.4661, −7.4458]</td><td>3.6608</td><td>3</td></tr>
+  <tr><th scope="col"><i>C</i></th><th scope="col">Support vectors</th><th scope="col"><b><i>w</i></b></th><th scope="col"><i>w</i><sub>0</sub></th><th scope="col">Λάθος ταξινομημένα</th></tr>
+  <tr><th class="rowhead" scope="row">0.1</th><td>61</td><td>[−0.0299, −0.1550, −1.7687]</td><td>1.1723</td><td>6</td></tr>
+  <tr><th class="rowhead" scope="row">1</th><td>27</td><td>[−0.3886, −0.1391, −3.5127]</td><td>1.8639</td><td>3</td></tr>
+  <tr><th class="rowhead" scope="row">10</th><td>15</td><td>[−0.7833, −0.3624, −6.0749]</td><td>2.9842</td><td>3</td></tr>
+  <tr><th class="rowhead" scope="row">100</th><td>10</td><td>[−0.7149, −0.4661, −7.4458]</td><td>3.6608</td><td>3</td></tr>
+  <tr><th class="rowhead" scope="row">1000</th><td>10</td><td>[−0.7149, −0.4661, −7.4458]</td><td>3.6608</td><td>3</td></tr>
+  <tr><th class="rowhead" scope="row">10000</th><td>10</td><td>[−0.7149, −0.4661, −7.4458]</td><td>3.6608</td><td>3</td></tr>
   <caption>Αποτελέσματα του 3ου μέρους (100 παραδείγματα).</caption>
 </table>
 
 <figure>
   <div class="grid2">
-    <img src="figures/svm7-part3-C1.png"><img src="figures/svm7-part3-C100.png">
+    <img src="figures/svm7-part3-C1.png" alt="Κυκλικό όριο απόφασης και support vectors στον αρχικό χώρο για C = 1."><img src="figures/svm7-part3-C100.png" alt="Κυκλικό όριο απόφασης και support vectors στον αρχικό χώρο για C = 100.">
   </div>
   <figcaption>Η επιφάνεια απόφασης (μαύρες κουκκίδες) και τα support vectors (σε κύκλο) στο αρχικό επίπεδο (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>), για <i>C</i> = 1 (αριστερά) και <i>C</i> = 100 (δεξιά).</figcaption>
 </figure>

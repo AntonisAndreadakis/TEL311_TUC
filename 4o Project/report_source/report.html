@@ -21,6 +21,7 @@
   table { border-collapse: collapse; margin: 3mm auto 2mm; font-size: 10.5pt; break-inside: avoid; }
   th, td { border: 0.6pt solid #666; padding: 1.2mm 3.2mm; text-align: center; }
   th { background: #e9eef7; }
+  th.rowhead { background: transparent; font-weight: normal; }
   td.l, th.l { text-align: left; }
   caption { caption-side: bottom; font-size: 9.5pt; color: #333; padding-top: 1.5mm; text-align: justify; }
   figure { margin: 3mm 0; text-align: center; break-inside: avoid; }
@@ -60,17 +61,17 @@
 </ol>
 
 <p>Ενδεικτικά:</p>
-<figure><img src="figures/ex1-output.jpg" style="width: 118mm"></figure>
+<figure><img src="figures/ex1-output.jpg" alt="Αποτελέσματα Leave-one-out με και χωρίς επιλογή χαρακτηριστικών, καθώς και επιλογής χαρακτηριστικών πριν από την επικύρωση." style="width: 118mm"></figure>
 
 <h3 class="newpage">2. Υλοποίηση ενός απλού νευρωνικού δικτύου</h3>
 
 <p>Στην άσκηση αυτή, σκοπός ήταν η δημιουργία του πιο απλού νευρωνικού δικτύου που μπορεί να υπάρξει. Δηλαδή ένα δίκτυο μόνο με είσοδο και έξοδο, χωρίς κρυφό επίπεδο. Ως συνάρτηση ενεργοποίησης δικτύου, χρησιμοποιήθηκε η sigmoid συνάρτηση (την οποία έχουμε συναντήσει σε παλαιότερο σετ ασκήσεων) και ορίζεται ως
 <i>f</i>(<i>z</i>) = <span class="frac"><span>1</span><span>1 + <i>e</i><sup>−<i>z</i></sup></span></span>. Για τον υπολογισμό του σφάλματος, μεταξύ της πρόβλεψης και της πραγματικής τιμής, χρησιμοποιήθηκε η συνάρτηση cross-entropy που ορίζεται ως:</p>
-<figure><img src="figures/ex2-cross-entropy.jpg" style="width: 118mm"></figure>
+<figure><img src="figures/ex2-cross-entropy.jpg" alt="Δυαδική cross-entropy: J(y, ŷ; W, b) = −y ln(ŷ) − (1 − y) ln(1 − ŷ)." style="width: 118mm"></figure>
 <p>Η υλοποίηση του κώδικα έγινε τόσο σε matlab όσο και σε python.</p>
 
 <h4>a)</h4>
-<div class="deriv"><img src="figures/ex2-derivation-a.jpg"></div>
+<div class="deriv"><img src="figures/ex2-derivation-a.jpg" alt="Παραγωγή της μέσης cross-entropy για sigmoid έξοδο, με ανάπτυξη των όρων ανά δείγμα και της λογαριθμικής μορφής του κόστους."></div>
 <h4>b)</h4>
 <p>Ξεκινάμε από τη μορφή του ερωτήματος (a). Το <i>z</i><sup>(i)</sup> εμφανίζεται μόνο στον <i>i</i>-οστό όρο του αθροίσματος, οπότε παραγωγίζουμε μόνο αυτόν:</p>
 <p class="eq"><span class="frac"><span>∂<i>J</i></span><span>∂<i>z</i><sup>(i)</sup></span></span> = <span class="frac"><span>1</span><span><i>B</i></span></span> <span class="frac"><span>∂</span><span>∂<i>z</i><sup>(i)</sup></span></span> [ <i>z</i><sup>(i)</sup> − <i>z</i><sup>(i)</sup><i>y</i><sup>(i)</sup> + ln(1 + <i>e</i><sup>−<i>z</i><sup>(i)</sup></sup>) ] = <span class="frac"><span>1</span><span><i>B</i></span></span> [ 1 − <i>y</i><sup>(i)</sup> − <span class="frac"><span><i>e</i><sup>−<i>z</i><sup>(i)</sup></sup></span><span>1 + <i>e</i><sup>−<i>z</i><sup>(i)</sup></sup></span></span> ]</p>
@@ -102,25 +103,25 @@
 <p>Τα αποτελέσματα των δύο υλοποιήσεων φαίνονται στον παρακάτω πίνακα. Ο κώδικας matlab εκτελέστηκε σε GNU Octave με <code>randn('state',1)</code> και ο κώδικας python με <code>np.random.seed(0)</code>.</p>
 
 <table>
-  <tr><th class="l"></th><th>MATLAB</th><th>Python</th></tr>
-  <tr><td class="l">epoch_loss, εποχή 1</td><td>1,8779</td><td>0,4384</td></tr>
-  <tr><td class="l">epoch_loss, εποχή 55</td><td>0,5551</td><td>0,3178</td></tr>
-  <tr><td class="l">epoch_loss, εποχή 500</td><td>0,2310</td><td>0,2254</td></tr>
-  <tr><td class="l">Βάρη <i>W</i> μετά την εκπαίδευση</td><td>[2,375  2,174]</td><td>[2,533  2,319]</td></tr>
-  <tr><td class="l">Bias <i>b</i> μετά την εκπαίδευση</td><td>0,897</td><td>0,963</td></tr>
-  <tr><td class="l">Πιθανότητα για το παράδειγμα [45, 85]</td><td>63,96%</td><td>65,02%</td></tr>
-  <tr><td class="l">Accuracy στα δεδομένα εκπαίδευσης</td><td>90,00%</td><td>90,00%</td></tr>
+  <tr><th class="l" scope="col" aria-label="Μετρικό στοιχείο"></th><th scope="col">MATLAB</th><th scope="col">Python</th></tr>
+  <tr><th class="l rowhead" scope="row">epoch_loss, εποχή 1</th><td>1,8779</td><td>0,4384</td></tr>
+  <tr><th class="l rowhead" scope="row">epoch_loss, εποχή 55</th><td>0,5551</td><td>0,3178</td></tr>
+  <tr><th class="l rowhead" scope="row">epoch_loss, εποχή 500</th><td>0,2310</td><td>0,2254</td></tr>
+  <tr><th class="l rowhead" scope="row">Βάρη <i>W</i> μετά την εκπαίδευση</th><td>[2,375  2,174]</td><td>[2,533  2,319]</td></tr>
+  <tr><th class="l rowhead" scope="row">Bias <i>b</i> μετά την εκπαίδευση</th><td>0,897</td><td>0,963</td></tr>
+  <tr><th class="l rowhead" scope="row">Πιθανότητα για το παράδειγμα [45, 85]</th><td>63,96%</td><td>65,02%</td></tr>
+  <tr><th class="l rowhead" scope="row">Accuracy στα δεδομένα εκπαίδευσης</th><td>90,00%</td><td>90,00%</td></tr>
   <caption>Σύγκριση των δύο υλοποιήσεων με τις ίδιες ρυθμίσεις. Οι μικρές διαφορές οφείλονται στις διαφορετικές τυχαίες αρχικές τιμές των βαρών.</caption>
 </table>
 
 <p>Το <code>epoch_loss</code> φθίνει συνεχώς και στις δύο υλοποιήσεις. Η εκπαίδευση σε matlab ξεκινά από μεγαλύτερο σφάλμα, επειδή έτυχε τα αρχικά βάρη να είναι χειρότερα, όμως μετά από 500 εποχές οι δύο υλοποιήσεις καταλήγουν πρακτικά στην ίδια τιμή (περίπου 0,23). Με 55 εποχές το σφάλμα είναι ακόμη αισθητά μεγαλύτερο, γι' αυτό και κρατάμε το num_epochs = 500.</p>
 
-<figure><img src="figures/ex2-loss.png" style="width: 108mm">
+<figure><img src="figures/ex2-loss.png" alt="Μέσο cross-entropy ανά εποχή για MATLAB και Python, με πτωτική πορεία κατά την εκπαίδευση 500 εποχών." style="width: 108mm">
 <figcaption>Το epoch_loss (μέσο cross-entropy) σε κάθε εποχή για τις δύο υλοποιήσεις. Ο κατακόρυφος άξονας είναι λογαριθμικός.</figcaption></figure>
 
 <p>Το δίκτυο πετυχαίνει accuracy 90% στα δεδομένα εκπαίδευσης, δηλαδή ταξινομεί λάθος 10 από τα 100 δείγματα, τόσο σε matlab όσο και σε python. Για το παράδειγμα [45, 85] προβλέπει πιθανότητα περίπου 64% να ανήκει στην κατηγορία 1 (63,96% σε matlab και 65,02% σε python), άρα το κατατάσσει στην κατηγορία αυτή. Στο παρακάτω γράφημα φαίνονται τα δεδομένα και το όριο απόφασης (<i>ŷ</i> = 0,5) των δύο υλοποιήσεων. Τα δύο όρια σχεδόν ταυτίζονται.</p>
 
-<figure><img src="figures/ex2-boundary.png" style="width: 90mm">
+<figure><img src="figures/ex2-boundary.png" alt="Δεδομένα εκπαίδευσης, όρια απόφασης MATLAB και Python και το παράδειγμα μαθητή [45, 85]." style="width: 90mm">
 <figcaption>Τα δεδομένα εκπαίδευσης, το όριο απόφασης των δύο υλοποιήσεων και το παράδειγμα [45, 85].</figcaption></figure>
 
 <p>Μετά από 500 εποχές το σφάλμα εξακολουθεί να μειώνεται αργά, δηλαδή με ρυθμό μάθησης 0,001 το δίκτυο δεν έχει συγκλίνει πλήρως. Για σύγκριση, λύνοντας το ίδιο πρόβλημα μέχρι τη σύγκλιση (μέθοδος Newton σε όλα τα δεδομένα μαζί) το μέσο cross-entropy κατεβαίνει στο 0,2035, η πιθανότητα για το [45, 85] γίνεται 77,6% και το accuracy είναι 89%. Η ταξινόμηση των δειγμάτων επομένως πρακτικά δεν αλλάζει, η πιθανότητα όμως του παραδείγματος θα αυξανόταν αν συνεχίζαμε την εκπαίδευση.</p>
@@ -131,39 +132,39 @@
 
 <p>Στην τελευταία άσκηση του σετ, κατασκευάζουμε ένα Convolutional Neural Network για την αναγνώριση φωτογραφιών ρούχων. Πρώτα, παρακολουθούμε την εξέλιξη των δεικτών accuracy πάνω στα δεδομένα εκπαίδευσης και τον δείκτη validation accuracy στα δεδομένα επικύρωσης. Όταν ο αριθμός epochs είναι 400, βλέπουμε στο παρακάτω γράφημα την κλιμάκωση των δεικτών:</p>
 
-<figure><img src="figures/ex3-dense-400-accuracy.jpg" style="width: 80mm"></figure>
+<figure><img src="figures/ex3-dense-400-accuracy.jpg" alt="Ακρίβεια εκπαίδευσης και επικύρωσης ανά epoch για το πλήρως συνδεδεμένο δίκτυο 400 εποχών. Η επικύρωση παραμένει περίπου στο 0,9." style="width: 80mm"></figure>
 
 <p>Παρατηρούμε ότι το accuracy τείνει στη μονάδα, ενώ το validation διατηρείται σταθερό κοντά στο 0,9.</p>
 
 <p>Παρακάτω βλέπουμε την πρόβλεψη του μοντέλου:</p>
 
-<figure><img src="figures/ex3-dense-400-predictions.png" style="width: 80mm"></figure>
+<figure><img src="figures/ex3-dense-400-predictions.png" alt="Παραδείγματα εικόνων ενδυμάτων Fashion-MNIST και οι προβλέψεις του εκπαιδευμένου μοντέλου." style="width: 80mm"></figure>
 
 <p>Μειώνοντας τον αριθμό του epochs απο 400 σε 50 και δοκιμάζοντας διάφορους optimizers, οι οποίοι παρέχονται από το keras api (αλγόριθμος adam, sgd, rmsprop, nadam, adamax, ftrl), παραθέτουμε τις παρακάτω εικόνες στις οποίες παρουσιάζεται το accuracy και το validation για κάθε έναν από τους αλγορίθμους και τις προβλέψεις τους. Η σύγκριση αυτή μπορεί πλέον να επαναληφθεί με την εντολή <code>python fashion.py compare</code>.</p>
 
-<div class="pair"><img src="figures/ex3-opt1-accuracy.png"><img src="figures/ex3-opt1-predictions.jpg"></div>
-<div class="pair"><img src="figures/ex3-opt2-accuracy.jpg"><img src="figures/ex3-opt2-predictions.png"></div>
-<div class="pair"><img src="figures/ex3-opt3-accuracy.jpg"><img src="figures/ex3-opt3-predictions.jpg"></div>
-<div class="pair"><img src="figures/ex3-opt4-accuracy.png"><img src="figures/ex3-opt4-predictions.jpg"></div>
-<div class="pair"><img src="figures/ex3-opt5-accuracy.jpg"><img src="figures/ex3-opt5-predictions.png"></div>
-<div class="pair"><img src="figures/ex3-opt6-accuracy.jpg"><img src="figures/ex3-opt6-predictions.jpg"></div>
+<div class="pair"><img src="figures/ex3-opt1-accuracy.png" alt="Ακρίβεια εκπαίδευσης και επικύρωσης ανά epoch με optimizer Adam."><img src="figures/ex3-opt1-predictions.jpg" alt="Παραδείγματα Fashion-MNIST και προβλέψεις του μοντέλου με optimizer Adam."></div>
+<div class="pair"><img src="figures/ex3-opt2-accuracy.jpg" alt="Ακρίβεια εκπαίδευσης και επικύρωσης ανά epoch με optimizer SGD."><img src="figures/ex3-opt2-predictions.png" alt="Παραδείγματα Fashion-MNIST και προβλέψεις του μοντέλου με optimizer SGD."></div>
+<div class="pair"><img src="figures/ex3-opt3-accuracy.jpg" alt="Ακρίβεια εκπαίδευσης και επικύρωσης ανά epoch με optimizer RMSprop."><img src="figures/ex3-opt3-predictions.jpg" alt="Παραδείγματα Fashion-MNIST και προβλέψεις του μοντέλου με optimizer RMSprop."></div>
+<div class="pair"><img src="figures/ex3-opt4-accuracy.png" alt="Ακρίβεια εκπαίδευσης και επικύρωσης ανά epoch με optimizer Nadam."><img src="figures/ex3-opt4-predictions.jpg" alt="Παραδείγματα Fashion-MNIST και προβλέψεις του μοντέλου με optimizer Nadam."></div>
+<div class="pair"><img src="figures/ex3-opt5-accuracy.jpg" alt="Ακρίβεια εκπαίδευσης και επικύρωσης ανά epoch με optimizer Adamax."><img src="figures/ex3-opt5-predictions.png" alt="Παραδείγματα Fashion-MNIST και προβλέψεις του μοντέλου με optimizer Adamax."></div>
+<div class="pair"><img src="figures/ex3-opt6-accuracy.jpg" alt="Ακρίβεια εκπαίδευσης και επικύρωσης ανά epoch με optimizer FTRL."><img src="figures/ex3-opt6-predictions.jpg" alt="Παραδείγματα Fashion-MNIST και προβλέψεις του μοντέλου με optimizer FTRL."></div>
 
 <p>Με παρατήρηση όλων των παραπάνω, καταλήγουμε στο συμπέρασμα ότι ο adam είναι ο ιδανικότερος για το πείραμά μας, καθώς έχει το μεγαλύτερο accuracy και validation accuracy.</p>
 
 <p>Στη συνέχεια, κατασκευάζουμε ένα NN σύμφωνα με τις οδηγίες της εκφώνησης. Αρχικά, υλοποιούμε το μοντέλο χωρίς batch normalization και τα αποτελέσματα της ακρίβειας και της πρόβλεψης του μοντέλου φαίνονται παρακάτω:</p>
 
-<div class="pair"><img src="figures/ex3-cnn-accuracy.jpg"><img src="figures/ex3-cnn-predictions.jpg"></div>
+<div class="pair"><img src="figures/ex3-cnn-accuracy.jpg" alt="Ακρίβεια εκπαίδευσης και επικύρωσης για το συνελικτικό δίκτυο χωρίς batch normalization."><img src="figures/ex3-cnn-predictions.jpg" alt="Παραδείγματα Fashion-MNIST και προβλέψεις του συνελικτικού δικτύου χωρίς batch normalization."></div>
 
 <div class="keep">
 <p>Με batch normalization:</p>
 
-<div class="pair"><img src="figures/ex3-cnn-bn-accuracy.png"><img src="figures/ex3-cnn-bn-predictions.jpg"></div>
+<div class="pair"><img src="figures/ex3-cnn-bn-accuracy.png" alt="Ακρίβεια εκπαίδευσης και επικύρωσης για το συνελικτικό δίκτυο με batch normalization."><img src="figures/ex3-cnn-bn-predictions.jpg" alt="Παραδείγματα Fashion-MNIST και προβλέψεις του συνελικτικού δικτύου με batch normalization."></div>
 </div>
 
 <div class="keep">
 <p>Το ολοκληρωμένο μοντέλο:</p>
 
-<div class="pair"><img src="figures/ex3-cnn-full-accuracy.jpg"><img src="figures/ex3-cnn-full-predictions.png"></div>
+<div class="pair"><img src="figures/ex3-cnn-full-accuracy.jpg" alt="Ακρίβεια εκπαίδευσης και επικύρωσης για το ολοκληρωμένο συνελικτικό δίκτυο."><img src="figures/ex3-cnn-full-predictions.png" alt="Παραδείγματα Fashion-MNIST και προβλέψεις του ολοκληρωμένου συνελικτικού δικτύου."></div>
 </div>
 
 <p>Το validation accuracy αυξάνεται, με την προσθήκη επιπλέον επιπέδων στο μοντέλο και τείνει να ταυτιστεί με το accuracy.</p>
