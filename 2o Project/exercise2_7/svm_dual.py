@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 from cvxopt import matrix, solvers
 
-_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[2])
 if _REPOSITORY_ROOT not in sys.path:
     sys.path.insert(0, _REPOSITORY_ROOT)
 from tel311_paths import resolve_save_dir
