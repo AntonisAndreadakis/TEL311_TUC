@@ -77,7 +77,7 @@ def find_bin(value, bin_ends):
 
 def plot_histogram(num, counts, title):
     """Bar chart of the counts of the three bins in figure num."""
-    fig, ax = plt.subplots(num=num)
+    _, ax = plt.subplots(num=num)
     ax.bar(np.arange(1, NUM_BINS + 1), counts)
     ax.set_xticks(np.arange(1, NUM_BINS + 1))
     ax.set_xticklabels(BIN_NAMES)

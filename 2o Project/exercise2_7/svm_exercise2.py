@@ -44,7 +44,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     X, y = svm_dual.load_data("twofeature1.txt")    # all the examples
-    model = svm_dual.fit(X, y, C=args.C)
+    model = svm_dual.fit(X, y, penalty=args.C)
     sv, w = model["sv"], model["w"]
 
     print(f"C = {args.C:g}")

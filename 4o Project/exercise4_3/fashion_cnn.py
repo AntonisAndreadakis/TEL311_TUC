@@ -124,7 +124,7 @@ def main():
     plt.show()
 
     # Evaluate accuracy
-    test_loss, test_acc = model.evaluate(test_images_reshaped,  test_labels, verbose=2)
+    _, test_acc = model.evaluate(test_images_reshaped,  test_labels, verbose=2)
 
     print('\nTest accuracy:', test_acc)
 

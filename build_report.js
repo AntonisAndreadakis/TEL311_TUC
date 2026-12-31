@@ -1,4 +1,4 @@
-const path = require('path');
+const path = require('node:path');
 const { chromium } = require('playwright');
 
 async function buildReport(sourceDir, pdfFileName) {

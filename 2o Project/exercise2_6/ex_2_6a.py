@@ -41,24 +41,24 @@ X_NEG = np.array([[1, 0], [0, 1], [0, -1], [-1, 0]], dtype=float)   # omega_2 (-
 def kkt_solution():
     """Separating line from the multipliers found with the KKT conditions.
 
-    Returns (Xsup, w, w0): the support vectors (one per row), the weight
-    vector and the bias.
+    Returns (support_vectors, w, w0): the support vectors (one per row), the
+    weight vector and the bias.
     """
-    Xsup = np.array([X_POS[0], X_POS[1], X_NEG[0]])
+    support_vectors = np.array([X_POS[0], X_POS[1], X_NEG[0]])
     ysup = np.array([1.0, 1.0, -1.0])
     lam = np.array([1 / 4, 1 / 4, 1 / 2])
-    w = (lam * ysup) @ Xsup             # w = sum_i lambda_i * y_i * x_i
-    w0 = np.mean(ysup - Xsup @ w)       # y_i * (w * x_i' + w0) = 1
-    return Xsup, w, w0
+    w = (lam * ysup) @ support_vectors  # w = sum_i lambda_i * y_i * x_i
+    w0 = np.mean(ysup - support_vectors @ w)  # y_i * (w * x_i' + w0) = 1
+    return support_vectors, w, w0
 
 
-def plot_solution(Xsup, w, w0):
+def plot_solution(support_vectors, w, w0):
     """Samples, support vectors, separating line and margins."""
     fig, ax = plt.subplots()
     ax.plot(X_POS[:, 0], X_POS[:, 1], "b+", ms=10, mew=2, label=r"$\omega_1$ (+1)")
     ax.plot(X_NEG[:, 0], X_NEG[:, 1], "ro", ms=10, mew=2, fillstyle="none",
             label=r"$\omega_2$ (-1)")
-    ax.plot(Xsup[:, 0], Xsup[:, 1], "ks", ms=16, fillstyle="none",
+    ax.plot(support_vectors[:, 0], support_vectors[:, 1], "ks", ms=16, fillstyle="none",
             label="Support vectors")
     # w[1] = 0, so the lines w*x' + w0 = c are vertical: x1 = (c - w0) / w[0]
     t = np.array([-2.5, 2.5])
@@ -83,11 +83,11 @@ def main(argv=None):
                         help="also save the figure as PNG in this folder")
     args = parser.parse_args(argv)
 
-    Xsup, w, w0 = kkt_solution()
+    support_vectors, w, w0 = kkt_solution()
     print(f"w = [{w[0]:g} {w[1]:g}], w0 = {w0:g}, "
           f"margin width = {2 / np.linalg.norm(w):g}")
 
-    fig = plot_solution(Xsup, w, w0)
+    fig = plot_solution(support_vectors, w, w0)
     if args.save_dir:
         save_dir = resolve_save_dir(args.save_dir)
         save_dir.mkdir(parents=True, exist_ok=True)

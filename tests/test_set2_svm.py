@@ -108,7 +108,8 @@ def test_2_6b_feasible_with_support_vectors_on_margin(ex_b):
     P_pos, P_neg = ex_b.phi(ex_b.X_POS), ex_b.phi(ex_b.X_NEG)
     _, w, w0 = ex_b.kkt_solution(P_pos[0], P_neg[2])
     m_pos, m_neg = P_pos @ w + w0, -(P_neg @ w + w0)
-    assert np.all(m_pos >= 1 - 1e-9) and np.all(m_neg >= 1 - 1e-9)
+    assert np.all(m_pos >= 1 - 1e-9)
+    assert np.all(m_neg >= 1 - 1e-9)
     assert m_pos[0] == pytest.approx(1.0)
     assert m_neg[2] == pytest.approx(1.0)
     # the other six samples are strictly outside the margin
@@ -173,7 +174,7 @@ def test_svm_dual_tiny_set_hard_margin_known_answer(svm_dual):
 def test_svm_dual_large_C_equals_hard_margin(svm_dual):
     """Separable data: the soft margin solution with large C is the hard one."""
     hard = svm_dual.fit(TINY_X, TINY_Y)
-    soft = svm_dual.fit(TINY_X, TINY_Y, C=100.0)
+    soft = svm_dual.fit(TINY_X, TINY_Y, penalty=100.0)
     assert soft["w"] == pytest.approx(hard["w"], abs=SOLVER_TOL)
     assert soft["w0"] == pytest.approx(hard["w0"], abs=SOLVER_TOL)
     assert soft["sv"].tolist() == hard["sv"].tolist()
@@ -181,7 +182,7 @@ def test_svm_dual_large_C_equals_hard_margin(svm_dual):
 
 def test_svm_dual_small_C_caps_the_multipliers(svm_dual):
     """C below the hard margin lambda (1/2): multipliers stop at C, margin widens."""
-    model = svm_dual.fit(TINY_X, TINY_Y, C=0.1)
+    model = svm_dual.fit(TINY_X, TINY_Y, penalty=0.1)
     assert model["lam"].max() == pytest.approx(0.1, abs=SOLVER_TOL)
     assert model["width"] > 2.0
     assert np.isfinite(model["w0"])
@@ -208,11 +209,15 @@ def test_svm_dual_load_data_shapes_and_labels(svm_dual):
     """The data files give (n, 2) samples with labels in {-1, +1}."""
     X1, y1 = svm_dual.load_data("twofeature1.txt")
     X2, y2 = svm_dual.load_data("twofeature2.txt")
-    assert X1.shape == (51, 2) and y1.shape == (51,)
-    assert X2.shape == (100, 2) and y2.shape == (100,)
-    assert set(y1) == {-1.0, 1.0} and set(y2) == {-1.0, 1.0}
+    assert X1.shape == (51, 2)
+    assert y1.shape == (51,)
+    assert X2.shape == (100, 2)
+    assert y2.shape == (100,)
+    assert set(y1) == {-1.0, 1.0}
+    assert set(y2) == {-1.0, 1.0}
     Xn, yn = svm_dual.load_data("twofeature1.txt", n=50)
-    assert Xn.shape == (50, 2) and np.array_equal(Xn, X1[:50])
+    assert Xn.shape == (50, 2)
+    assert np.array_equal(Xn, X1[:50])
     assert np.array_equal(yn, y1[:50])
 
 
@@ -271,7 +276,7 @@ def test_part2_reference_values(svm_dual, C):
     """Soft margin, 51 examples: SV count, w, w0, width, errors for each C."""
     n_sv, w, w0, width, n_err = PART2_REF[C]
     X, y = svm_dual.load_data("twofeature1.txt")
-    model = svm_dual.fit(X, y, C=C)
+    model = svm_dual.fit(X, y, penalty=C)
     assert len(model["sv"]) == n_sv
     assert model["w"] == pytest.approx(w, abs=REF_TOL)
     assert model["w0"] == pytest.approx(w0, abs=REF_TOL)
@@ -282,7 +287,7 @@ def test_part2_reference_values(svm_dual, C):
 def test_part2_large_C_support_vectors_include_the_outlier(svm_dual):
     """C = 10000: support vectors 5, 43, 51 (1-based), all on the margin."""
     X, y = svm_dual.load_data("twofeature1.txt")
-    model = svm_dual.fit(X, y, C=10000)
+    model = svm_dual.fit(X, y, penalty=10000)
     assert (model["sv"] + 1).tolist() == [5, 43, 51]
     m = margins(X, y, model["w"], model["w0"])
     assert m[model["sv"]] == pytest.approx(1.0, abs=1e-5)
@@ -292,7 +297,7 @@ def test_part2_large_C_support_vectors_include_the_outlier(svm_dual):
 def test_part2_margin_shrinks_as_C_grows(svm_dual):
     """A larger C never gives a wider margin or more support vectors."""
     X, y = svm_dual.load_data("twofeature1.txt")
-    models = [svm_dual.fit(X, y, C=C) for C in (0.01, 0.1, 1, 10, 100)]
+    models = [svm_dual.fit(X, y, penalty=C) for C in (0.01, 0.1, 1, 10, 100)]
     widths = [m["width"] for m in models]
     counts = [len(m["sv"]) for m in models]
     assert widths == sorted(widths, reverse=True)
@@ -303,7 +308,7 @@ def test_part2_margin_shrinks_as_C_grows(svm_dual):
 def test_part2_complementary_slackness(svm_dual, C):
     """lambda = 0 => y*f >= 1;  0 < lambda < C => y*f = 1;  lambda = C => y*f <= 1."""
     X, y = svm_dual.load_data("twofeature1.txt")
-    model = svm_dual.fit(X, y, C=C)
+    model = svm_dual.fit(X, y, penalty=C)
     lam, tol = model["lam"], 1e-4 * min(1, C)
     m = margins(X, y, model["w"], model["w0"])
     free = (lam > tol) & (lam < C - tol)
@@ -328,7 +333,7 @@ def test_part3_reference_values(svm_dual, C):
     n_sv, w, w0, n_err = PART3_REF[C]
     X, y = svm_dual.load_data("twofeature2.txt")
     Xa = svm_dual.add_norm_feature(X)
-    model = svm_dual.fit(Xa, y, C=C)
+    model = svm_dual.fit(Xa, y, penalty=C)
     assert len(model["sv"]) == n_sv
     assert model["w"] == pytest.approx(w, abs=REF_TOL)
     assert model["w0"] == pytest.approx(w0, abs=REF_TOL)
@@ -338,7 +343,7 @@ def test_part3_reference_values(svm_dual, C):
 def test_part3_boundary_is_a_circle_around_the_positive_class(svm_dual):
     """C = 1: the weight of ||x||^2 is negative, so f > 0 inside a circle."""
     X, y = svm_dual.load_data("twofeature2.txt")
-    model = svm_dual.fit(svm_dual.add_norm_feature(X), y, C=1)
+    model = svm_dual.fit(svm_dual.add_norm_feature(X), y, penalty=1)
     w, w0 = model["w"], model["w0"]
     assert w[2] < 0
     # w3*(x1^2+x2^2) + w1*x1 + w2*x2 + w0 = 0: centre and radius
@@ -352,7 +357,7 @@ def test_part3_boundary_is_a_circle_around_the_positive_class(svm_dual):
 def test_part3_all_at_bound_fallback_for_tiny_C(svm_dual):
     """C = 0.01: every sample is at lambda = C; w0 comes from the KKT interval."""
     X, y = svm_dual.load_data("twofeature2.txt")
-    model = svm_dual.fit(svm_dual.add_norm_feature(X), y, C=0.01)
+    model = svm_dual.fit(svm_dual.add_norm_feature(X), y, penalty=0.01)
     assert len(model["sv"]) == 100
     assert model["lam"] == pytest.approx(0.01, abs=1e-8)
     assert model["w0"] == pytest.approx(0.700244, abs=1e-5)
@@ -401,6 +406,7 @@ def test_svm_exercise3_script_runs_and_saves_figure(svm_dual, repo_tmp_path, cap
 @pytest.mark.parametrize("script", ["svm_exercise2.py", "svm_exercise3.py"])
 def test_scripts_reject_non_positive_C(svm_dual, script):
     """--C 0 is refused by argparse (exit code 2), nothing is solved."""
+    exercise = load_exercise(EX27 / script)
     with pytest.raises(SystemExit) as excinfo:
-        load_exercise(EX27 / script).main(["--C", "0"])
+        exercise.main(["--C", "0"])
     assert excinfo.value.code == 2

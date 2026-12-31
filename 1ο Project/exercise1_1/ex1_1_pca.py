@@ -80,16 +80,18 @@ def my_pca(X):
     return eigenvec[:, ind], np.diag(eigenval[ind])
 
 
-def project_data(X, U, K):
-    """Project the samples on the first K eigenvectors (mirrors
-    projectData.m): z_i = U_K' * x_i for every row x_i of X."""
-    return X @ U[:, :K]
+def project_data(X, eigenvectors, n_components):
+    """Project the samples on the first n_components eigenvectors
+    (mirrors projectData.m): z_i = U_K' * x_i for every row x_i of X, where
+    U_K holds the first K = n_components columns of eigenvectors."""
+    return X @ eigenvectors[:, :n_components]
 
 
-def recover_data(Z, U, K):
+def recover_data(projections, eigenvectors, n_components):
     """Map the projections back to the original space (mirrors
-    recoverData.m): x_rec_i = U_K * z_i for every row z_i of Z."""
-    return Z @ U[:, :K].T
+    recoverData.m): x_rec_i = U_K * z_i for every row z_i of projections,
+    where U_K holds the first K = n_components columns of eigenvectors."""
+    return projections @ eigenvectors[:, :n_components].T
 
 
 def draw_line(ax, p1, p2, *args, **kwargs):
@@ -138,19 +140,19 @@ def finish_figures(save_dir, prefix):
     plt.show()
 
 
-def pca_2d(K):
+def pca_2d(n_components):
     """Part 1: PCA on the 2-D samples."""
     print("Reading and Visualizing initial 2D dataset.\n")
     X = loadmat(DATA_2D)["X"]
 
-    fig, ax = plt.subplots(num=1)
+    _, ax = plt.subplots(num=1)
     ax.plot(X[:, 0], X[:, 1], "bo", fillstyle="none")
     ax.axis([0.5, 6.5, 2, 8])
     ax.set_aspect("equal")
     ax.set_title("Samples and principal components")
 
-    X_norm, mu, sigma = feature_normalize(X)
-    U, S = my_pca(X_norm)
+    x_norm, mu, _ = feature_normalize(X)
+    U, S = my_pca(x_norm)
 
     # Eigenvectors centered at the mean of the samples: the directions of
     # maximum variation of the dataset
@@ -167,23 +169,24 @@ def pca_2d(K):
     print("\n(you should expect to see 0.8678 and 0.1322)")
 
     print("\nDimension reduction of dataset samples.\n")
-    fig, ax = plt.subplots(num=2)
-    ax.plot(X_norm[:, 0], X_norm[:, 1], "bo", fillstyle="none")
+    _, ax = plt.subplots(num=2)
+    ax.plot(x_norm[:, 0], x_norm[:, 1], "bo", fillstyle="none")
     ax.axis([-4, 3, -4, 3])
     ax.set_aspect("equal")
-    ax.set_title(f"Normalized samples and their projection (K = {K})")
+    ax.set_title(f"Normalized samples and their projection (K = {n_components})")
 
-    Z = project_data(X_norm, U, K)
+    Z = project_data(x_norm, U, n_components)
     print(f"Projection of the first example: {Z[0, 0]:f}")
     print("\n(this value should be about 1.481274, up to the sign)\n")
 
-    X_rec = recover_data(Z, U, K)
-    print(f"Approximation of the first example: {X_rec[0, 0]:f} {X_rec[0, 1]:f}")
+    recovered = recover_data(Z, U, n_components)
+    print(f"Approximation of the first example: "
+          f"{recovered[0, 0]:f} {recovered[0, 1]:f}")
     print("\n(this value should be about  -1.047419 -1.047419)\n")
 
     # Lines connecting the projected points to the original points
-    ax.plot(X_rec[:, 0], X_rec[:, 1], "ro", fillstyle="none")
-    for x, x_rec in zip(X_norm, X_rec):
+    ax.plot(recovered[:, 0], recovered[:, 1], "ro", fillstyle="none")
+    for x, x_rec in zip(x_norm, recovered):
         draw_line(ax, x, x_rec, "--k", linewidth=1)
 
 
@@ -197,8 +200,8 @@ def pca_faces(face_ks):
     ax.set_title("First 100 faces")
 
     print("\nRunning PCA on face dataset.\n")
-    X_norm, mu, sigma = feature_normalize(X)
-    U, S = my_pca(X_norm)
+    x_norm, _, _ = feature_normalize(X)
+    U, S = my_pca(x_norm)
 
     fig, ax = plt.subplots(num=4)
     display_data(ax, U[:, :36].T)
@@ -207,18 +210,18 @@ def pca_faces(face_ks):
     print("\nDimension reduction for face dataset.\n")
     eigenval = np.diag(S)
     for K in face_ks:
-        Z = project_data(X_norm, U, K)
+        Z = project_data(x_norm, U, K)
         print(f"K = {K}: the projected data Z has a size of: "
               f"{Z.shape[0]} {Z.shape[1]} ")
 
-        X_rec = recover_data(Z, U, K)
+        recovered = recover_data(Z, U, K)
         lost = 1.0 - eigenval[:K].sum() / eigenval.sum()
         print(f"        variance lost: {100 * lost:.2f}%")
 
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 5.2))
-        display_data(ax1, X_norm[:100])
+        display_data(ax1, x_norm[:100])
         ax1.set_title("Original faces")
-        display_data(ax2, X_rec[:100])
+        display_data(ax2, recovered[:100])
         ax2.set_title(f"Recovered faces (K = {K})")
         fig.tight_layout()
 

@@ -60,8 +60,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     X, y = svm_dual.load_data("twofeature2.txt")
-    Xa = svm_dual.add_norm_feature(X)   # augmented dataset
-    model = svm_dual.fit(Xa, y, C=args.C)
+    x_augmented = svm_dual.add_norm_feature(X)  # augmented dataset
+    model = svm_dual.fit(x_augmented, y, penalty=args.C)
     sv, w = model["sv"], model["w"]
 
     print(f"C = {args.C:g}")
