@@ -35,8 +35,7 @@ def test_sigmoid_values(logreg):
 
 def test_initial_weights_shape(logreg):
     """The network starts with W of shape (2, 1) and a zero bias."""
-    np.random.seed(0)
-    nn = logreg.NeuralNetwork(2, 1, 0.001)
+    nn = logreg.NeuralNetwork(2, 1, 0.001, rng=np.random.default_rng(0))
     assert nn.W.shape == (2, 1)
     assert nn.b == pytest.approx([0.0])
 
@@ -115,7 +114,8 @@ def test_load_and_normalize_data(logreg):
     assert Y_all.shape == (100, 1)
     assert set(np.unique(Y_all)) == {0.0, 1.0}
     X_norm, m, s = logreg.normalize(X_all)
-    assert m.shape == (2,) and s.shape == (2,)
+    assert m.shape == (2,)
+    assert s.shape == (2,)
     assert X_norm.mean(axis=0) == pytest.approx([0.0, 0.0], abs=1e-5)
     assert X_norm.std(axis=0, ddof=1) == pytest.approx([1.0, 1.0], abs=1e-5)
 
@@ -124,8 +124,7 @@ def test_short_training_reduces_loss(logreg):
     """A few epochs with a fixed seed lower the epoch loss monotonically."""
     X_all, Y_all = logreg.load_data()
     X_all, _, _ = logreg.normalize(X_all)
-    np.random.seed(0)
-    nn = logreg.NeuralNetwork(2, 1, 0.001)
+    nn = logreg.NeuralNetwork(2, 1, 0.001, rng=np.random.default_rng(0))
     losses = logreg.train(nn, X_all, Y_all, batch_size=8, num_epochs=5, verbose=False)
     assert len(losses) == 5
     assert all(later < earlier for earlier, later in zip(losses, losses[1:]))
@@ -137,8 +136,7 @@ def test_training_is_deterministic_with_seed(logreg):
     X_all, _, _ = logreg.normalize(X_all)
     weights = []
     for _ in range(2):
-        np.random.seed(5)
-        nn = logreg.NeuralNetwork(2, 1, 0.001)
+        nn = logreg.NeuralNetwork(2, 1, 0.001, rng=np.random.default_rng(5))
         logreg.train(nn, X_all, Y_all, batch_size=8, num_epochs=2, verbose=False)
         weights.append(np.concatenate([nn.W.ravel(), nn.b.ravel()]))
     assert weights[0] == pytest.approx(weights[1], abs=0)
@@ -149,8 +147,8 @@ def test_full_training_accuracy_and_example_probability(logreg):
     """500 epochs, seed 0: training accuracy 0.90 and P([45, 85]) within [0.62, 0.67]."""
     X_all, Y_all = logreg.load_data()
     X_all, m, s = logreg.normalize(X_all)
-    np.random.seed(0)
-    nn = logreg.NeuralNetwork(logreg.num_features, logreg.output_depth, logreg.learning_rate)
+    nn = logreg.NeuralNetwork(logreg.num_features, logreg.output_depth, logreg.learning_rate,
+                              rng=np.random.default_rng(0))
     losses = logreg.train(nn, X_all, Y_all, logreg.batch_size, logreg.num_epochs, verbose=False)
     assert len(losses) == 500
     assert losses[-1] < 0.25
@@ -165,8 +163,7 @@ def test_main_prints_probability_and_accuracy(logreg, monkeypatch, capsys):
     """The script itself (answering 'no' to the plot prompt) prints the same results."""
     pytest.importorskip("sklearn")
     monkeypatch.setattr("builtins.input", lambda prompt="": "0")
-    np.random.seed(0)
-    logreg.main()
+    logreg.main(rng=np.random.default_rng(0))
     out = capsys.readouterr().out
     assert out.count("epoch_loss") == 500
     probability = float(re.search(r"Probability =\s+([0-9.]+)", out).group(1))

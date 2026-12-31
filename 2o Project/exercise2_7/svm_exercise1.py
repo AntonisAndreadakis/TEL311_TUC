@@ -32,7 +32,7 @@ def main(argv=None):
 
     X, y = svm_dual.load_data("twofeature1.txt")
     X, y = X[:-1], y[:-1]               # leave out the last example
-    model = svm_dual.fit(X, y, C=None)  # hard margin: no slack variables
+    model = svm_dual.fit(X, y, penalty=None)  # hard margin: no slack variables
     sv, w = model["sv"], model["w"]
 
     # 1-based indices, as in MATLAB

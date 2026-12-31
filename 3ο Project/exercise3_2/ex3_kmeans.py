@@ -61,12 +61,12 @@ def find_closest_centroids(X, centroids):
     return dist.argmin(axis=1)
 
 
-def compute_centroids(X, idx, K, rng):
+def compute_centroids(X, idx, num_clusters, rng):
     """New centroids as the mean of the examples assigned to each one
     (computeCentroids.m). An empty cluster is re-seeded with a randomly
     chosen example, as in the MATLAB code."""
-    centroids = np.zeros((K, X.shape[1]))
-    for i in range(K):
+    centroids = np.zeros((num_clusters, X.shape[1]))
+    for i in range(num_clusters):
         members = idx == i
         if members.any():
             centroids[i] = X[members].mean(axis=0)
@@ -75,11 +75,11 @@ def compute_centroids(X, idx, K, rng):
     return centroids
 
 
-def kmeans_init_centroids(X, K, rng):
-    """K randomly chosen, distinct examples of X as initial centroids
-    (kMeansInitCentroids.m)."""
+def kmeans_init_centroids(X, num_clusters, rng):
+    """num_clusters randomly chosen, distinct examples of X as initial
+    centroids (kMeansInitCentroids.m)."""
     randidx = rng.permutation(X.shape[0])
-    return X[randidx[:K]].copy()
+    return X[randidx[:num_clusters]].copy()
 
 
 def draw_line(ax, p1, p2, **kwargs):
@@ -87,20 +87,20 @@ def draw_line(ax, p1, p2, **kwargs):
     ax.plot([p1[0], p2[0]], [p1[1], p2[1]], **kwargs)
 
 
-def plot_data_points(ax, X, idx, K):
+def plot_data_points(ax, X, idx, num_clusters):
     """Scatter plot of X, coloured by the assigned centroid
     (plotDataPoints.m)."""
-    palette = plt.cm.hsv(np.linspace(0, 1, K + 1, endpoint=False))
+    palette = plt.cm.hsv(np.linspace(0, 1, num_clusters + 1, endpoint=False))
     ax.scatter(X[:, 0], X[:, 1], s=15, facecolors="none",
                edgecolors=palette[idx])
 
 
-def plot_progress_kmeans(ax, X, centroids, previous, idx, K, i):
+def plot_progress_kmeans(ax, X, centroids, previous, idx, num_clusters, i):
     """Show the progress of K-Means on 2-D data: the examples coloured by
     cluster, the centroids as black crosses and a line from the previous
     position of every centroid (plotProgresskMeans.m). i is the 1-based
     iteration number."""
-    plot_data_points(ax, X, idx, K)
+    plot_data_points(ax, X, idx, num_clusters)
     ax.plot(centroids[:, 0], centroids[:, 1], "x", color="k",
             markersize=10, markeredgewidth=3)
     for j in range(centroids.shape[0]):
@@ -231,12 +231,12 @@ def main(argv=None):
 
     # Find closest cluster members and map every pixel to its centroid
     idx = find_closest_centroids(X, centroids)
-    X_recovered = centroids[idx].reshape(img_size[0], img_size[1], 3)
+    x_recovered = centroids[idx].reshape(img_size[0], img_size[1], 3)
 
     fig_image, axes = plt.subplots(1, 2, figsize=(11, 4.5))
     axes[0].imshow(A)
     axes[0].set_title("Original")
-    axes[1].imshow(X_recovered)
+    axes[1].imshow(x_recovered)
     axes[1].set_title(f"Compressed, with {K} colors.")
     fig_image.tight_layout()
 

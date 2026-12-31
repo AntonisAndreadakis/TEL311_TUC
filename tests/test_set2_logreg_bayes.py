@@ -310,7 +310,8 @@ def test_bernoulli_parameters_are_probabilities(digit_data):
     the per-pixel mean of the training images."""
     train, _, B = digit_data
     assert B.shape == (10, 784)
-    assert B.min() >= 0.0 and B.max() <= 1.0
+    assert B.min() >= 0.0
+    assert B.max() <= 1.0
     assert B[3] == pytest.approx(train[3].sum(axis=0) / 500)
 
 
@@ -318,7 +319,8 @@ def test_to_image_is_row_major():
     """to_image puts the first 28 values of the vector in the first row."""
     img = digits.to_image(np.arange(784))
     assert img.shape == (28, 28)
-    assert img[0, 5] == 5 and img[1, 0] == 28
+    assert img[0, 5] == 5
+    assert img[1, 0] == 28
 
 
 def test_log_likelihood_small_example():

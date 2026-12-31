@@ -48,20 +48,20 @@ def add_norm_feature(X):
     return np.column_stack([X, (X ** 2).sum(axis=1)])
 
 
-def solve_dual(X, y, C=None):
+def solve_dual(X, y, penalty=None):
     """Lagrange multipliers of the SVM dual problem.
 
-    C = None gives the hard margin problem (no upper bound on lambda),
-    otherwise 0 <= lambda <= C.
+    penalty is the constant C of the soft margin problem, 0 <= lambda <= C;
+    None gives the hard margin problem (no upper bound on lambda).
     """
     n = len(y)
     H = np.outer(y, y) * (X @ X.T)
     f = -np.ones(n)
-    if C is None:                       # -lambda <= 0
+    if penalty is None:                 # -lambda <= 0
         G, h = -np.eye(n), np.zeros(n)
     else:                               # -lambda <= 0 and lambda <= C
         G = np.vstack([-np.eye(n), np.eye(n)])
-        h = np.concatenate([np.zeros(n), C * np.ones(n)])
+        h = np.concatenate([np.zeros(n), penalty * np.ones(n)])
     options = {"show_progress": False,
                "abstol": 1e-10, "reltol": 1e-10, "feastol": 1e-10}
     sol = solvers.qp(matrix(H), matrix(f), matrix(G), matrix(h),
@@ -71,22 +71,23 @@ def solve_dual(X, y, C=None):
     return np.array(sol["x"]).ravel()
 
 
-def fit(X, y, C=None):
+def fit(X, y, penalty=None):
     """Train the SVM and return a dict with everything the scripts print.
 
+    penalty is the constant C of the soft margin problem (None: hard margin).
     Keys: lam (all multipliers), sv (0-based support vector indices),
     w, w0, width (2 / ||w||) and misclassified (training errors).
     """
-    lam = solve_dual(X, y, C)
+    lam = solve_dual(X, y, penalty)
     # numerical tolerance for lambda = 0 or lambda = C
-    tol = 1e-4 if C is None else 1e-4 * min(1.0, C)
+    tol = 1e-4 if penalty is None else 1e-4 * min(1.0, penalty)
     sv = np.flatnonzero(lam > tol)
     w = X.T @ (lam * y)
     s = X @ w
-    if C is None:
+    if penalty is None:
         on_margin = sv
     else:
-        on_margin = np.flatnonzero((lam > tol) & (lam < C - tol))
+        on_margin = np.flatnonzero((lam > tol) & (lam < penalty - tol))
     if len(on_margin):
         # y_k * (x_k * w + w0) = 1  =>  w0 = y_k - x_k * w
         w0 = np.mean(y[on_margin] - s[on_margin])
@@ -94,7 +95,7 @@ def fit(X, y, C=None):
         # All the support vectors are at the bound lambda = C (very small
         # C): w0 is not unique, take the middle of the interval allowed by
         # the KKT conditions.
-        at_c = lam > C - tol
+        at_c = lam > penalty - tol
         w0 = (np.max(-1 - s[(y == -1) & at_c])
               + np.min(1 - s[(y == 1) & at_c])) / 2
     return {
@@ -116,10 +117,10 @@ def plot_samples(ax, X, y, sv):
     """Samples of the two classes as dots, support vectors circled."""
     ax.plot(X[y == 1, 0], X[y == 1, 1], "b.", label="y = +1")
     ax.plot(X[y == -1, 0], X[y == -1, 1], "r.", label="y = -1")
-    Xs, ys = X[sv], y[sv]
-    ax.plot(Xs[ys == 1, 0], Xs[ys == 1, 1], "bo", fillstyle="none",
+    x_sv, y_sv = X[sv], y[sv]
+    ax.plot(x_sv[y_sv == 1, 0], x_sv[y_sv == 1, 1], "bo", fillstyle="none",
             label="Support vectors (+1)")
-    ax.plot(Xs[ys == -1, 0], Xs[ys == -1, 1], "ro", fillstyle="none",
+    ax.plot(x_sv[y_sv == -1, 0], x_sv[y_sv == -1, 1], "ro", fillstyle="none",
             label="Support vectors (-1)")
     ax.set_xlabel("x1")
     ax.set_ylabel("x2")

@@ -232,7 +232,7 @@ def main():
     labels = np.concatenate(labels)
 
     e = get_word_entropy(f)
-    new_vocabulary, new_e, new_f = get_new_vocabulary(args.words, vocabulary, e, f)
+    _, _, new_f = get_new_vocabulary(args.words, vocabulary, e, f)
     new_f, labels, n_empty = drop_empty_documents(new_f, labels)
     print(f"\tDocuments without any selected word (removed): {n_empty} "
           f"of {n_empty + len(labels)}")

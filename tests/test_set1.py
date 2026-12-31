@@ -226,7 +226,8 @@ def test_fisher_projection_separates_the_classes(two_classes):
     v = lda.fisher_linear_discriminant(X1, X2)
     Z1 = lda.project_data_lda(X1, v)
     Z2 = lda.project_data_lda(X2, v)
-    assert Z1.shape == (7, 1) and Z2.shape == (7, 1)
+    assert Z1.shape == (7, 1)
+    assert Z2.shape == (7, 1)
     assert Z1.min() > Z2.max() or Z2.min() > Z1.max()
     assert np.sort(np.abs(Z1.ravel()))[[0, -1]] == pytest.approx(
         [0.082624, 1.492271], abs=1e-6)

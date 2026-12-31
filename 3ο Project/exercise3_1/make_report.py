@@ -108,12 +108,19 @@ def run_all():
     high_acc = cv_accuracy(high_f, labels, 5, 2)
 
     counts = np.bincount(labels)[1:]
-    facts = dict(shape=f.shape, n_empty=n_empty, no_close=no_close,
-                 spread=spread, high_empty=high_empty, high_acc=high_acc,
-                 r_small=r_small, r_big=r_big,
-                 majority=100.0 * counts.max() / counts.sum(),
-                 majority_name=m.CLASS_NAMES[int(np.argmax(counts)) + 1],
-                 counts=counts)
+    facts = {
+        "shape": f.shape,
+        "n_empty": n_empty,
+        "no_close": no_close,
+        "spread": spread,
+        "high_empty": high_empty,
+        "high_acc": high_acc,
+        "r_small": r_small,
+        "r_big": r_big,
+        "majority": 100.0 * counts.max() / counts.sum(),
+        "majority_name": m.CLASS_NAMES[int(np.argmax(counts)) + 1],
+        "counts": counts,
+    }
     print(facts)
     return results, facts
 

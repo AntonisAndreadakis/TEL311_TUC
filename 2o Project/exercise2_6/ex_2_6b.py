@@ -83,10 +83,10 @@ def plot_original():
     return fig
 
 
-def plot_transformed(P_pos, P_neg, xp, xn, w, w0):
+def plot_transformed(phi_pos, phi_neg, xp, xn, w, w0):
     """B.2 / B.3: transformed samples, support vectors, line and margins."""
     fig, ax = plt.subplots()
-    plot_classes(ax, P_pos, P_neg)
+    plot_classes(ax, phi_pos, phi_neg)
     ax.plot([xp[0], xn[0]], [xp[1], xn[1]], "ks", ms=16, fillstyle="none",
             label="Support vectors")
     # Lines w*x' + w0 = c  =>  x2 = (c - w0 - w[0]*x1) / w[1]
@@ -111,25 +111,26 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     # B.2: transformed samples
-    P_pos, P_neg = phi(X_POS), phi(X_NEG)
+    phi_pos, phi_neg = phi(X_POS), phi(X_NEG)
     print("Phi(x) for omega_1:")
-    print(P_pos)
+    print(phi_pos)
     print("Phi(x) for omega_2:")
-    print(P_neg)
+    print(phi_neg)
 
     # B.3: support vectors Phi([2, 2]) and Phi([-1, -1])
-    xp, xn = P_pos[0], P_neg[2]
+    xp, xn = phi_pos[0], phi_neg[2]
     lam, w, w0 = kkt_solution(xp, xn)
     print(f"Support vectors: [{xp[0]:g} {xp[1]:g}] (+1), "
           f"[{xn[0]:g} {xn[1]:g}] (-1)")
     print(f"lambda = {lam:g}, w = [{w[0]:g} {w[1]:g}], w0 = {w0:g}, "
           f"margin width = {2 / np.linalg.norm(w):g}")
     # All samples must satisfy y * (w*x' + w0) >= 1
-    y_times_g = np.concatenate([P_pos @ w + w0, -(P_neg @ w + w0)])
+    y_times_g = np.concatenate([phi_pos @ w + w0, -(phi_neg @ w + w0)])
     print(f"min y*(w*x'+w0) over all samples: {y_times_g.min():g}")
 
     figures = [("ex_2_6b_original", plot_original()),
-               ("ex_2_6b_transformed", plot_transformed(P_pos, P_neg, xp, xn, w, w0))]
+               ("ex_2_6b_transformed",
+                plot_transformed(phi_pos, phi_neg, xp, xn, w, w0))]
     if args.save_dir:
         save_dir = resolve_save_dir(args.save_dir)
         save_dir.mkdir(parents=True, exist_ok=True)

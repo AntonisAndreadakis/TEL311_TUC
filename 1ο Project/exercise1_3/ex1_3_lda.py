@@ -81,19 +81,19 @@ def my_pca(X):
     return eigenvec[:, ind], np.diag(eigenval[ind])
 
 
-def fisher_linear_discriminant(X1, X2):
+def fisher_linear_discriminant(samples1, samples2):
     """Fisher's linear discriminant for two classes (mirrors
     fisherLinearDiscriminant.m).
 
-    X1, X2: the samples of each class, one per row. Returns the unit vector
-    v of the direction that best separates the classes.
+    samples1, samples2: the samples of each class, one per row. Returns the
+    unit vector v of the direction that best separates the classes.
     """
-    mu1 = X1.mean(axis=0)
-    mu2 = X2.mean(axis=0)
-    S1 = (X1 - mu1).T @ (X1 - mu1)  # scatter matrix of class 1
-    S2 = (X2 - mu2).T @ (X2 - mu2)  # scatter matrix of class 2
-    Sw = S1 + S2                    # within class scatter matrix
-    v = np.linalg.solve(Sw, mu1 - mu2)  # inv(Sw) * (mu1 - mu2)
+    mu1 = samples1.mean(axis=0)
+    mu2 = samples2.mean(axis=0)
+    S1 = (samples1 - mu1).T @ (samples1 - mu1)  # scatter matrix of class 1
+    S2 = (samples2 - mu2).T @ (samples2 - mu2)  # scatter matrix of class 2
+    s_within = S1 + S2  # within class scatter matrix
+    v = np.linalg.solve(s_within, mu1 - mu2)  # inv(s_within) * (mu1 - mu2)
     return v / np.linalg.norm(v)
 
 
@@ -112,23 +112,24 @@ def my_lda(samples, labels, new_dim):
 
     P = np.zeros(len(classes))                    # class prior probabilities
     mu = np.zeros((len(classes), num_features))   # class means
-    Sw = np.zeros((num_features, num_features))   # within class scatter
+    s_within = np.zeros((num_features, num_features))  # within class scatter
     for i, cls in enumerate(classes):
-        Xi = samples[labels == cls]
-        P[i] = Xi.shape[0] / num_samples
-        mu[i] = Xi.mean(axis=0)
-        Sw += P[i] * np.cov(Xi, rowvar=False, bias=True)  # cov(Xi, 1)
+        class_samples = samples[labels == cls]
+        P[i] = class_samples.shape[0] / num_samples
+        mu[i] = class_samples.mean(axis=0)
+        # bias=True: divisor m instead of m - 1, as cov(Xi, 1) in myLDA.m
+        s_within += P[i] * np.cov(class_samples, rowvar=False, bias=True)
 
-    m0 = P @ mu  # global mean
+    m0 = P @ mu  # mean of all the samples
 
-    Sb = np.zeros((num_features, num_features))   # between class scatter
+    s_between = np.zeros((num_features, num_features))  # between class scatter
     for i in range(len(classes)):
         d = (mu[i] - m0)[:, None]
-        Sb += P[i] * (d @ d.T)
+        s_between += P[i] * (d @ d.T)
 
-    # Eigendecomposition of inv(Sw) * Sb, solved as the generalized
-    # symmetric problem Sb * v = lambda * Sw * v
-    eigenval, eigenvec = eigh(Sb, Sw)
+    # Eigendecomposition of inv(s_within) * s_between, solved as the
+    # generalized symmetric problem s_between * v = lambda * s_within * v
+    eigenval, eigenvec = eigh(s_between, s_within)
     ind = np.argsort(eigenval)[::-1]
     A = eigenvec[:, ind[:new_dim]]
 
@@ -146,25 +147,25 @@ def project_data_lda(X, v):
     return X @ v
 
 
-def recover_data_lda(Z, v):
-    """Map the projections Z back to the original space, on the line (or
+def recover_data_lda(projections, v):
+    """Map the projections back to the original space, on the line (or
     subspace) spanned by the unit vectors v (mirrors recoverDataLDA.m)."""
     v = np.asarray(v)
     if v.ndim == 1:
         v = v[:, None]
-    return Z @ v.T
+    return projections @ v.T
 
 
-def project_data_pca(X, U, K):
-    """Project the samples on the first K eigenvectors (mirrors
-    projectDataPCA.m)."""
-    return X @ U[:, :K]
+def project_data_pca(X, eigenvectors, n_components):
+    """Project the samples on the first n_components eigenvectors
+    (mirrors projectDataPCA.m)."""
+    return X @ eigenvectors[:, :n_components]
 
 
-def recover_data_pca(Z, U, K):
+def recover_data_pca(projections, eigenvectors, n_components):
     """Map the PCA projections back to the original space (mirrors
     recoverDataPCA.m)."""
-    return Z @ U[:, :K].T
+    return projections @ eigenvectors[:, :n_components].T
 
 
 def draw_line(ax, p1, p2, *args, **kwargs):
@@ -213,19 +214,19 @@ def fmt(values):
     return " ".join(f"{v: .6f}" for v in np.ravel(values))
 
 
-def two_class_example(K):
+def two_class_example(n_components):
     """Part 1: Fisher's linear discriminant vs PCA on the 2-D samples."""
     print("Visualizing example dataset for LDA.\n")
     data = loadmat(DATA_2D)
     X = data["X"].astype(float)
     c = data["c"].ravel()
 
-    X_norm, mu, sigma = feature_normalize(X)
-    X1 = X_norm[c == 1]
-    X2 = X_norm[c == 2]
+    x_norm, _, _ = feature_normalize(X)
+    X1 = x_norm[c == 1]
+    X2 = x_norm[c == 2]
 
     # ---------------- 2-class Fisher linear discriminant ----------------
-    fig, ax = plt.subplots(num=1)
+    _, ax = plt.subplots(num=1)
     ax.plot(X1[:, 0], X1[:, 1], "bo", fillstyle="none")
     ax.plot(X2[:, 0], X2[:, 1], "rs", fillstyle="none")
     ax.axis([-2.1, 2.1, -2.1, 2.1])
@@ -239,52 +240,52 @@ def two_class_example(K):
     # Project on the direction of v and map back on the line of v
     Z1 = project_data_lda(X1, v)
     Z2 = project_data_lda(X2, v)
-    X1_rec = recover_data_lda(Z1, v)
-    X2_rec = recover_data_lda(Z2, v)
+    x1_rec = recover_data_lda(Z1, v)
+    x2_rec = recover_data_lda(Z2, v)
     print(f"Projections of class 1: {fmt(Z1)}")
     print(f"Projections of class 2: {fmt(Z2)}")
 
     print("\nDisplaying LDA on example dataset.\n")
-    ax.plot(X1_rec[:, 0], X1_rec[:, 1], "bo")
-    for x, x_rec in zip(X1, X1_rec):
+    ax.plot(x1_rec[:, 0], x1_rec[:, 1], "bo")
+    for x, x_rec in zip(X1, x1_rec):
         draw_line(ax, x, x_rec, "--k", linewidth=1)
-    ax.plot(X2_rec[:, 0], X2_rec[:, 1], "rs")
-    for x, x_rec in zip(X2, X2_rec):
+    ax.plot(x2_rec[:, 0], x2_rec[:, 1], "rs")
+    for x, x_rec in zip(X2, x2_rec):
         draw_line(ax, x, x_rec, "--k", linewidth=1)
 
     # ---------------- Principal component analysis ----------------
     print("\nRunning PCA on example dataset.\n")
-    U, S = my_pca(X_norm)
-    Z = project_data_pca(X_norm, U, K)
-    X_rec = recover_data_pca(Z, U, K)
+    U, S = my_pca(x_norm)
+    Z = project_data_pca(x_norm, U, n_components)
+    recovered = recover_data_pca(Z, U, n_components)
     print(f"First principal component: U(:,1) = {fmt(U[:, 0])}")
     print(f"Eigenvalues: {fmt(np.diag(S))}")
 
     print("\nVisualizing example dataset for PCA.\n")
-    fig, ax = plt.subplots(num=2)
+    _, ax = plt.subplots(num=2)
     ax.axis([-2.1, 2.1, -2.1, 2.1])
     ax.set_aspect("equal")
-    ax.set_title(f"PCA (K = {K})")
+    ax.set_title(f"PCA (K = {n_components})")
     draw_line(ax, -2.3 * U[:, 0], 2.3 * U[:, 0], "-g", linewidth=1)
     ax.plot(X1[:, 0], X1[:, 1], "bo", fillstyle="none")
     ax.plot(X2[:, 0], X2[:, 1], "rs", fillstyle="none")
-    ax.plot(X_rec[c == 1, 0], X_rec[c == 1, 1], "bo")
-    ax.plot(X_rec[c == 2, 0], X_rec[c == 2, 1], "rs")
-    for x, x_rec in zip(X_norm, X_rec):
+    ax.plot(recovered[c == 1, 0], recovered[c == 1, 1], "bo")
+    ax.plot(recovered[c == 2, 0], recovered[c == 2, 1], "rs")
+    for x, x_rec in zip(x_norm, recovered):
         draw_line(ax, x, x_rec, "--k", linewidth=1)
 
 
 def iris_example(new_dim):
     """Part 2: multiclass LDA on the Fisher iris data."""
     meas, iris_labels = load_fisher_iris()
-    meas_norm, mu, sigma = feature_normalize(meas)
+    meas_norm, _, _ = feature_normalize(meas)
     styles = ("bo", "rs", "g+")
 
-    fig, ax = plt.subplots(num=3)
+    _, ax = plt.subplots(num=3)
     for cls, style in enumerate(styles):
-        Xc = meas_norm[iris_labels == cls]
-        ax.plot(Xc[:, 0], Xc[:, 1], style, fillstyle="none",
-                label=SPECIES[cls])
+        class_samples = meas_norm[iris_labels == cls]
+        ax.plot(class_samples[:, 0], class_samples[:, 1], style,
+                fillstyle="none", label=SPECIES[cls])
     ax.set_xlabel("sepal length (standardized)")
     ax.set_ylabel("sepal width (standardized)")
     ax.set_title("Iris: first two features")
@@ -301,12 +302,14 @@ def iris_example(new_dim):
         first = meas_reduced[iris_labels == cls][0]
         print(f"   {SPECIES[cls]:<11s}{fmt(first)}")
 
-    fig, ax = plt.subplots(num=4)
+    _, ax = plt.subplots(num=4)
     for cls, style in enumerate(styles):
-        Zc = meas_reduced[iris_labels == cls]
+        class_projections = meas_reduced[iris_labels == cls]
         # with new_dim = 1 the samples are drawn on a horizontal line
-        y = Zc[:, 1] if new_dim > 1 else np.zeros(len(Zc))
-        ax.plot(Zc[:, 0], y, style, fillstyle="none", label=SPECIES[cls])
+        y = (class_projections[:, 1] if new_dim > 1
+             else np.zeros(len(class_projections)))
+        ax.plot(class_projections[:, 0], y, style, fillstyle="none",
+                label=SPECIES[cls])
     ax.set_xlabel("LDA 1")
     ax.set_ylabel("LDA 2")
     ax.set_title(f"Iris after LDA (NewDim = {new_dim})")

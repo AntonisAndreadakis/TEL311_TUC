@@ -70,20 +70,21 @@ def train_bernoulli(train):
     return np.vstack([t.mean(axis=0) for t in train])
 
 
-def log_likelihoods(X, B, eps=1e-10):
+def log_likelihoods(X, pixel_probs, eps=1e-10):
     """log p(x|y) for every row x of X and every digit y (n x 10).
 
-    log p(x|y) = sum_i x_i ln(B[y, i]) + (1 - x_i) ln(1 - B[y, i])
-    with B clamped to [eps, 1 - eps] before taking logarithms.
+    log p(x|y) = sum_i x_i ln(p_yi) + (1 - x_i) ln(1 - p_yi)
+    with p_yi = pixel_probs[y, i] clamped to [eps, 1 - eps] before taking
+    logarithms.
     """
-    B = np.clip(B, eps, 1.0 - eps)
-    return X @ np.log(B).T + (1.0 - X) @ np.log(1.0 - B).T
+    pixel_probs = np.clip(pixel_probs, eps, 1.0 - eps)
+    return X @ np.log(pixel_probs).T + (1.0 - X) @ np.log(1.0 - pixel_probs).T
 
 
-def classify(X, B, eps=1e-10):
+def classify(X, pixel_probs, eps=1e-10):
     """Predicted digit (0..9) for every row of X: the class with the highest
     log-likelihood (equal priors; ties go to the smaller digit)."""
-    return np.argmax(log_likelihoods(X, B, eps), axis=1)
+    return np.argmax(log_likelihoods(X, pixel_probs, eps), axis=1)
 
 
 def save_figures(save_dir, names):

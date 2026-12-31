@@ -190,7 +190,8 @@ def test_load_image_values_are_exact_8bit_levels(km):
     A = km.load_image(SET3 / "exercise3_2" / "bird_small.png")
     assert A.dtype == np.float64
     assert A.shape == (128, 128, 3)
-    assert A.min() >= 0.0 and A.max() <= 1.0
+    assert A.min() >= 0.0
+    assert A.max() <= 1.0
     assert A * 255 == pytest.approx(np.round(A * 255), abs=1e-9)
 
 
@@ -290,7 +291,9 @@ def test_fit_gmms_returns_valid_parameters(gmm):
     """Weights sum to 1 and every covariance is symmetric positive definite."""
     X, _, _, _ = synthetic_clusters(2)
     Pm, M, S = gmm.fit_gmms(X, 3, np.random.default_rng(1))
-    assert Pm.shape == (3,) and M.shape == (3, 2) and S.shape == (3, 2, 2)
+    assert Pm.shape == (3,)
+    assert M.shape == (3, 2)
+    assert S.shape == (3, 2, 2)
     assert (Pm > 0).all()
     assert Pm.sum() == pytest.approx(1.0)
     for Sk in S:
@@ -508,7 +511,8 @@ def test_selection_inside_cv_never_sees_held_out_subject(ovf, monkeypatch):
     ovf.leave_one_out_accuracy(features, labels, 10, "inside")
     assert len(calls) == 12
     for i, (f, y) in enumerate(calls):
-        assert f.shape == (11, 60) and y.shape == (11,)
+        assert f.shape == (11, 60)
+        assert y.shape == (11,)
         assert np.array_equal(f, np.delete(features, i, axis=0))
         assert np.array_equal(y, np.delete(labels, i))
         assert not (f == features[i]).all(axis=1).any()

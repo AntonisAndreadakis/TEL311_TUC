@@ -101,12 +101,12 @@ def boundary_residual(x, y, sigma1, sigma2, pw1):
     return np.max(np.abs(g1 - g2))
 
 
-def plot_case(num, x1, x2, Y1R, Y2R, boundary, priors, title):
+def plot_case(num, x1, x2, pdf1, pdf2, boundary, priors, title):
     """One figure: contours of the two densities (red: class 1, blue:
     class 2) and the decision boundary of every prior."""
-    fig, ax = plt.subplots(num=num, figsize=(7, 7))
-    ax.contour(x1, x2, Y1R, levels=LEVELS, colors="r", linewidths=1)
-    ax.contour(x1, x2, Y2R, levels=LEVELS, colors="b", linewidths=1)
+    _, ax = plt.subplots(num=num, figsize=(7, 7))
+    ax.contour(x1, x2, pdf1, levels=LEVELS, colors="r", linewidths=1)
+    ax.contour(x1, x2, pdf2, levels=LEVELS, colors="b", linewidths=1)
     ax.grid(True)
     handles = []
     for i, pw1 in enumerate(priors):
