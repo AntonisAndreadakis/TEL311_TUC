@@ -73,7 +73,22 @@ def print_report(report, classes):
         print(f"{name:<9}" + "".join(f"{n:>9}" for n in row))
 
 
-def main(argv=None):
+def print_prediction(result):
+    print(f"Class: {result.label or 'not sure'}")
+    for name, p in sorted(result.probabilities.items(),
+                          key=lambda item: -item[1]):
+        print(f"  {name:<9} {p:.1%}")
+    print(f"Known words in the text: {result.known_words}")
+
+
+def print_matches(matches):
+    if not matches:
+        print("No similar documents.")
+    for doc_id, label, score in matches:
+        print(f"{score:.3f}  {label:<9} {doc_id}")
+
+
+def build_parser():
     parser = argparse.ArgumentParser(
         prog="docassist", description="Classify documents and find similar ones")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -92,6 +107,11 @@ def main(argv=None):
         p.add_argument("--model", default=DEFAULT_MODEL, help=MODEL_HELP)
         if name == "similar":
             p.add_argument("-n", type=positive_int, default=5)
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
     args = parser.parse_args(argv)
     try:
         model_path = resolve_inside(args.model, MODELS_DIR)
@@ -115,18 +135,9 @@ def main(argv=None):
         parser.error(str(error))
 
     if args.command == "classify":
-        result = assistant.classify(text)
-        print(f"Class: {result.label or 'not sure'}")
-        for name, p in sorted(result.probabilities.items(),
-                              key=lambda item: -item[1]):
-            print(f"  {name:<9} {p:.1%}")
-        print(f"Known words in the text: {result.known_words}")
+        print_prediction(assistant.classify(text))
     else:
-        matches = assistant.similar(text, args.n)
-        if not matches:
-            print("No similar documents.")
-        for doc_id, label, score in matches:
-            print(f"{score:.3f}  {label:<9} {doc_id}")
+        print_matches(assistant.similar(text, args.n))
 
 
 if __name__ == "__main__":
