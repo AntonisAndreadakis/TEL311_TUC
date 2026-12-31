@@ -247,7 +247,7 @@ def main(argv=None):
     # imported here so that the functions above work without scikit-learn
     from sklearn.datasets import load_iris
 
-    _REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+    _REPOSITORY_ROOT = str(Path(__file__).resolve().parents[2])
     if _REPOSITORY_ROOT not in sys.path:
         sys.path.insert(0, _REPOSITORY_ROOT)
     from tel311_paths import resolve_save_dir
