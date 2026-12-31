@@ -8,7 +8,9 @@ from .corpus import drop_duplicates, load_webkb
 from .model import DocumentAssistant
 from .training import train
 
-DEFAULT_MODEL = Path(__file__).resolve().parent / "models" / "webkb.npz"
+MODELS_DIR = Path(__file__).resolve().parent / "models"
+DEFAULT_MODEL = "webkb.npz"
+MODEL_HELP = f"file name inside {MODELS_DIR.name}/ (default {DEFAULT_MODEL})"
 MAX_BYTES = 5_000_000
 
 
@@ -26,12 +28,25 @@ def positive_int(text):
     return value
 
 
+def resolve_inside(path, folder):
+    """Resolve a path given relative to ``folder`` and refuse to leave it, so
+    that a wrong or hostile argument cannot reach any other file."""
+    folder = Path(folder).resolve()
+    resolved = (folder / path).resolve()
+    try:
+        resolved.relative_to(folder)
+    except ValueError:
+        raise ValueError(f"{path} must be inside {folder}") from None
+    return resolved
+
+
 def read_text(source):
-    """Read a UTF-8 text file, or standard input when source is '-'."""
+    """Read a UTF-8 text file from the current folder or below it, or
+    standard input when source is '-'."""
     if source == "-":
         data = sys.stdin.buffer.read(MAX_BYTES + 1)
     else:
-        with open(source, "rb") as file:
+        with open(resolve_inside(source, Path.cwd()), "rb") as file:
             data = file.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError(f"the text is larger than {MAX_BYTES:,} bytes")
@@ -67,30 +82,35 @@ def main(argv=None):
     p.add_argument("--target-accuracy", type=fraction, default=0.95,
                    help="accuracy wanted for the answers given (default 0.95)")
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--model", type=Path, default=DEFAULT_MODEL)
+    p.add_argument("--model", default=DEFAULT_MODEL, help=MODEL_HELP)
 
     for name, text in (("classify", "predict the class of a text"),
                        ("similar", "find the most similar training pages")):
         p = commands.add_parser(name, help=text)
-        p.add_argument("file", help="plain English text file, or - for stdin")
-        p.add_argument("--model", type=Path, default=DEFAULT_MODEL)
+        p.add_argument("file", help="plain English text file in the current "
+                                      "folder or below it, or - for stdin")
+        p.add_argument("--model", default=DEFAULT_MODEL, help=MODEL_HELP)
         if name == "similar":
             p.add_argument("-n", type=positive_int, default=5)
     args = parser.parse_args(argv)
+    try:
+        model_path = resolve_inside(args.model, MODELS_DIR)
+    except ValueError as error:
+        parser.error(str(error))
 
     if args.command == "train":
         assistant, report = train(drop_duplicates(load_webkb()),
                                   target=args.target_accuracy, seed=args.seed)
         print_report(report, assistant.classes)
-        assistant.save(args.model)
-        print(f"\nModel trained on all documents saved to {args.model}")
+        assistant.save(model_path)
+        print(f"\nModel trained on all documents saved to {model_path}")
         return
 
-    if not args.model.is_file():
-        parser.error(f"no model at {args.model}; run 'train' first")
+    if not model_path.is_file():
+        parser.error(f"no model at {model_path}; run 'train' first")
     try:
         text = read_text(args.file)
-        assistant = DocumentAssistant.load(args.model)
+        assistant = DocumentAssistant.load(model_path)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

@@ -14,8 +14,10 @@ python -m docassist classify page.txt
 python -m docassist similar page.txt -n 5
 ```
 
-Use `-` instead of a file name to read from standard input. `train` takes a
-few seconds and writes `docassist/models/webkb.npz`, which is not committed.
+The text file must be in the current folder or below it; use `-` instead of a
+file name to read any other text from standard input. `train` takes a few
+seconds and writes `docassist/models/webkb.npz`, which is not committed.
+`--model NAME` chooses another file, always inside `docassist/models/`.
 
 From Python:
 

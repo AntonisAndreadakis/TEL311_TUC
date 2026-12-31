@@ -8,8 +8,8 @@ from scipy.optimize import check_grad
 pytest.importorskip("snowballstemmer")
 
 from docassist import DocumentAssistant
+from docassist import __main__ as cli
 from docassist import model as model_module
-from docassist.__main__ import main
 from docassist.corpus import Corpus, drop_duplicates, load_webkb
 from docassist.text import count_words
 from docassist.training import (NEVER, choose_threshold, confusion_matrix,
@@ -70,7 +70,8 @@ def test_abstains_when_unsure_or_without_known_words():
     assert assistant.classify("exam").label is None
     assistant.threshold = 0.0
     result = assistant.classify("καλημέρα 123")
-    assert result.label is None and result.known_words == 0
+    assert result.label is None
+    assert result.known_words == 0
     assert assistant.similar("") == []
 
 
@@ -133,14 +134,40 @@ def test_beats_the_knn_of_exercise_3_1(webkb):
     assert report["answered_accuracy"] > report["accuracy"]
 
 
-def test_command_line(tmp_path, capsys):
-    path = tmp_path / "model.npz"
-    DocumentAssistant.fit(tiny_corpus(), lam=1e-3).save(path)
-    text = tmp_path / "text.txt"
-    text.write_text("The robots of our lab", encoding="utf-8")
-    main(["classify", str(text), "--model", str(path)])
+@pytest.fixture
+def workspace(tmp_path, monkeypatch):
+    """A models folder with a small model, and a current folder with a text."""
+    models, here = tmp_path / "models", tmp_path / "here"
+    here.mkdir()
+    monkeypatch.setattr(cli, "MODELS_DIR", models)
+    monkeypatch.chdir(here)
+    DocumentAssistant.fit(tiny_corpus(), lam=1e-3).save(models / "webkb.npz")
+    (here / "text.txt").write_text("The robots of our lab", encoding="utf-8")
+    (tmp_path / "outside.txt").write_text("robots", encoding="utf-8")
+    return tmp_path
+
+
+def test_command_line(workspace, capsys):
+    cli.main(["classify", "text.txt"])
     assert "Class: lab" in capsys.readouterr().out
-    main(["similar", str(text), "--model", str(path), "-n", "1"])
+    cli.main(["similar", "text.txt", "-n", "1"])
     assert "b1" in capsys.readouterr().out
     with pytest.raises(SystemExit):
-        main(["classify", str(text), "--model", str(tmp_path / "missing")])
+        cli.main(["classify", "text.txt", "--model", "missing.npz"])
+
+
+def test_reads_text_only_from_the_current_folder(workspace, capsys):
+    for path in ("../outside.txt", str(workspace / "outside.txt")):
+        with pytest.raises(SystemExit):
+            cli.main(["classify", path])
+        assert "must be inside" in capsys.readouterr().err
+
+
+def test_models_stay_in_the_models_folder(workspace, capsys, monkeypatch):
+    monkeypatch.setattr(cli, "train", lambda *a, **k: pytest.fail("trained"))
+    for path in ("../stolen.npz", str(workspace / "stolen.npz")):
+        for command in (["train"], ["classify", "text.txt"]):
+            with pytest.raises(SystemExit):
+                cli.main([*command, "--model", path])
+            assert "must be inside" in capsys.readouterr().err
+    assert not (workspace / "stolen.npz").exists()
