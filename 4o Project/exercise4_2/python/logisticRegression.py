@@ -15,6 +15,7 @@ output_depth = 1
 batch_size = 8
 learning_rate = 0.001
 num_epochs = 500
+DEFAULT_SEED = 0    # same initial weights, and so the same result, on every run
 
 
 def load_data(filename=DATA_FILE):
@@ -52,9 +53,9 @@ def sigmoid(z):
 
 class NeuralNetwork:
     def __init__(self, input_depth, output_depth, learning_rate, rng=None):
-        """rng: numpy Generator of the initial weights (default: a new, unseeded one)."""
+        """rng: numpy Generator of the initial weights (default: seed 0)."""
         if rng is None:
-            rng = np.random.default_rng()
+            rng = np.random.default_rng(DEFAULT_SEED)
         self.W = np.sqrt(2.0/(input_depth + output_depth)) * \
             rng.standard_normal((input_depth, output_depth)).astype(np.float32)
         self.b = np.zeros((output_depth, ), dtype=np.float32)
