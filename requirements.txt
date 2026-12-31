@@ -6,5 +6,6 @@ pandas
 matplotlib
 scikit-learn      # iris data, linear SVM in 4.1, comparison in 4.2
 cvxopt            # QP solver for the SVM exercises 2.7
+snowballstemmer   # word stems for the docassist package
 tensorflow        # exercise 4.3 only (large download)
 pytest            # only to run the tests in tests/

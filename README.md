@@ -49,6 +49,17 @@ Each set folder contains:
 Themes 1.2, 1.6, 2.3 and parts of others are theory questions; they are
 answered in the reports and have no code.
 
+## Document assistant
+
+[`docassist`](docassist/README.md) is a first AI system built from the ideas of
+exercises 2.1, 2.2, 3.1 and 4.1. It classifies a text, says when it is not
+sure, and finds similar documents:
+
+```
+python -m docassist train
+python -m docassist classify page.txt
+```
+
 ## Running the code
 
 ### MATLAB
@@ -93,7 +104,8 @@ Run a script from anywhere, for example:
 python "3ο Project/exercise3_1/ex3_1.py" -r 300 -d 2 --seed 0
 ```
 
-Every script accepts `--help`. Most accept `--save-dir DIR` to save the
+Every script accepts `--help`, except 4.2 (`logisticRegression.py`), 4.3 and
+`make_report.py`, which start running immediately. Most accept `--save-dir DIR` to save the
 figures as PNG files instead of only showing them. The resolved output
 directory must be inside this repository; relative paths are resolved from
 the current working directory.
@@ -106,6 +118,9 @@ The Python versions have tests in `tests/`:
 python -m pytest                 # everything
 python -m pytest -m "not slow"   # skip the slow tests
 ```
+
+`tests/test_script_startup.py` also starts the scripts as separate processes,
+the way a user does.
 
 The tests check the functions against known values and mathematical
 properties (for example analytic against numerical gradients). Tests that

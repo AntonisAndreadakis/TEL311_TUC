@@ -1307,6 +1307,10 @@ six==1.17.0 \
     #   astunparse
     #   google-pasta
     #   tensorflow
+snowballstemmer==3.2.1 \
+    --hash=sha256:694eb9753e14fb8ad77297fe440605711166191bdffe332027a36c58b5085d78 \
+    --hash=sha256:9fb598dd17dafe7b3679605b40aa54452dc5fad2fb67c860fffef05f67867fe7
+    # via -r requirements.in
 tensorflow==2.22.0 \
     --hash=sha256:2b51969669f44c48d164509697586715156bb1dd83743d121ae6c42f7a6b97ab \
     --hash=sha256:36e66974837bec1d19ffc5759f17c1d205fc3cfae985c42fde486a1610399b94 \
